@@ -710,7 +710,7 @@ def privacy_idle(lang):
 <h2>3. Google Firebase</h2>
 <p>Save games, link codes, rankings, guild, friend and market data are stored with Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) in the data center <strong>Frankfurt am Main (europe-west3)</strong>. Google acts as processor. A transfer to third countries cannot be completely ruled out for Google services; Google relies on the EU-US Data Privacy Framework and standard contractual clauses.</p>
 <h2>4. Advertising (Google AdMob)</h2>
-<p>The game offers optional reward videos (e.g. an experience boost or doubling the loot collected while offline). Nobody has to watch them, and everything in the game can also be reached without videos. The videos are provided by Google AdMob (Google Ireland Limited). When an ad is requested or shown, Google processes data such as your IP address, device and app information, the app-specific vendor identifier (iOS) or the Android advertising ID (Android) and your interactions with the ad, to deliver ads, measure them and prevent fraud. In the EU/EEA, the UK and Switzerland the game asks for your <strong>consent</strong> before personalized ads are shown (consent dialog by Google). Without consent, only non-personalized ads are shown. You can change your choice at any time under Settings → “Privacy settings (ads)” in the game. With the “Supporter” purchase no ad videos are shown. More: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a>.</p>
+<p>The game offers optional reward videos (e.g. to make a garden bed ripe right away). Nobody has to watch them, and everything in the game can also be reached without videos. The videos are provided by Google AdMob (Google Ireland Limited). When an ad is requested or shown, Google processes data such as your IP address, device and app information, the app-specific vendor identifier (iOS) or the Android advertising ID (Android) and your interactions with the ad, to deliver ads, measure them and prevent fraud. In the EU/EEA, the UK and Switzerland the game asks for your <strong>consent</strong> before personalized ads are shown (consent dialog by Google). Without consent, only non-personalized ads are shown. You can change your choice at any time under Settings → “Privacy settings (ads)” in the game. With the “Supporter” purchase no ad videos are shown. More: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a>.</p>
 <h2>5. In-app purchases</h2>
 <p>Purchases are processed exclusively by Apple (App Store) or Google (Google Play). We do not receive your payment details; we only receive confirmation of which product was bought, to credit it in the game.</p>
 <h2>6. Retention</h2>
@@ -748,7 +748,7 @@ def privacy_idle(lang):
 <h2>3. Google Firebase</h2>
 <p>Spielstände, Verbindungscodes, Ranglisten-, Gilden-, Freundes- und Markthallen-Daten werden bei Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) im Rechenzentrum <strong>Frankfurt am Main (europe-west3)</strong> gespeichert. Google ist Auftragsverarbeiter. Eine Übermittlung in Drittländer kann bei Google-Diensten nicht vollständig ausgeschlossen werden; Google stützt sich dafür auf das EU-US Data Privacy Framework und Standardvertragsklauseln.</p>
 <h2>4. Werbung (Google AdMob)</h2>
-<p>Das Spiel bietet freiwillige Belohnungs-Videos an (z. B. für einen EP-Schub oder um die Offline-Beute zu verdoppeln). Niemand muss sie ansehen, alles im Spiel ist auch ohne Videos erreichbar. Die Videos stammen von Google AdMob (Google Ireland Limited). Beim Anfordern und Anzeigen einer Anzeige verarbeitet Google Daten wie IP-Adresse, Geräte- und App-Informationen, die app-spezifische Hersteller-Kennung (iOS) bzw. die Android-Werbe-ID (Android) und deine Interaktionen mit der Anzeige, um Anzeigen auszuliefern, zu messen und Betrug zu verhindern. In der EU/im EWR, im Vereinigten Königreich und in der Schweiz fragt das Spiel vor personalisierter Werbung nach deiner <strong>Einwilligung</strong> (Einwilligungsdialog von Google). Ohne Einwilligung werden nur nicht personalisierte Anzeigen gezeigt. Deine Auswahl kannst du jederzeit im Spiel unter Einstellungen → „Datenschutz-Einstellungen (Werbung)“ ändern. Mit dem Kauf „Unterstützer“ werden keine Werbevideos mehr angezeigt. Mehr dazu: <a href="https://policies.google.com/technologies/partner-sites?hl=de">Wie Google Daten aus Apps verwendet</a>.</p>
+<p>Das Spiel bietet freiwillige Belohnungs-Videos an (z. B. um ein Beet sofort reif zu machen). Niemand muss sie ansehen, alles im Spiel ist auch ohne Videos erreichbar. Die Videos stammen von Google AdMob (Google Ireland Limited). Beim Anfordern und Anzeigen einer Anzeige verarbeitet Google Daten wie IP-Adresse, Geräte- und App-Informationen, die app-spezifische Hersteller-Kennung (iOS) bzw. die Android-Werbe-ID (Android) und deine Interaktionen mit der Anzeige, um Anzeigen auszuliefern, zu messen und Betrug zu verhindern. In der EU/im EWR, im Vereinigten Königreich und in der Schweiz fragt das Spiel vor personalisierter Werbung nach deiner <strong>Einwilligung</strong> (Einwilligungsdialog von Google). Ohne Einwilligung werden nur nicht personalisierte Anzeigen gezeigt. Deine Auswahl kannst du jederzeit im Spiel unter Einstellungen → „Datenschutz-Einstellungen (Werbung)“ ändern. Mit dem Kauf „Unterstützer“ werden keine Werbevideos mehr angezeigt. Mehr dazu: <a href="https://policies.google.com/technologies/partner-sites?hl=de">Wie Google Daten aus Apps verwendet</a>.</p>
 <h2>5. Käufe im Spiel</h2>
 <p>Käufe werden ausschließlich von Apple (App Store) bzw. Google (Google Play) abgewickelt. Wir erhalten keine Zahlungsdaten, sondern nur die Bestätigung, welches Produkt gekauft wurde, um es im Spiel gutzuschreiben.</p>
 <h2>6. Speicherdauer</h2>
@@ -809,17 +809,16 @@ IDLE = {
         "how_title": "How it works",
         "how": [
             ("Pick an activity", "Woodcutting, fishing, smithing or a fight – one tap and your hero gets to work."),
-            ("Put your phone away", "Your hero keeps going while the game is closed: up to 4 hours, 8 with Supporter."),
+            ("Put your phone away", "Your hero keeps going while the game is closed: up to 8 hours, 12 with Supporter."),
             ("Come back and grow", "Collect your loot, level up, forge better gear and unlock new areas."),
         ],
-        # Neu im Betatest (nur in Testversionen, im Store-Build noch nicht): Geschichte, Skillbosse, Kämpfe auf der Karte.
+        # Neu im Betatest (nur in Testversionen, im Store-Build noch nicht): Skillbosse, Kämpfe auf der Karte. Die Geschichte ist seit 30.11.2026 zurückgezogen.
         "new_title": "New in the beta",
         "new_lead": "These parts are still being built and are already playable in the beta. Your feedback helps decide how they turn out.",
         "new_badge": "In the beta",
         "new": [
-            ("story", "The Star Eater – a story in chapters", "A light strikes your hand, and in the forest lies a glowing woman who doesn't know who she is. Chapters 1 to 4 with 45 adventures are playable: make choices the characters remember, solve puzzles and put your skills to work in every adventure. More chapters are on the way."),
-            ("skillboss", "Bosses you can't beat with a sword", "Fishing, Woodcutting, Mining and Farming each have their own boss, and every fight plays differently: lure Mudbeard out of the pond and reel him in, fell Gnarlroot notch by notch, strike the Crystal Golem inside the golden ring and pull the Tuber King out of his field with help from the village. Beat them in the story, then challenge them again in Bronze, Silver and Gold."),
-            ("raid", "Boss fights you steer yourself", "In the guild boss fights you run across the map with your thumb, dodge the red circles and switch between melee, ranged and magic. Eight bosses, each with its own tricks – and your guildmates fight along, even when they're offline. The big fights of the story work the same way."),
+            ("skillboss", "Bosses you can't beat with a sword", "Fishing, Woodcutting, Mining, Farming and Thieving each have their own boss, and every fight plays differently: lure Mudbeard out of the pond and reel him in, fell Gnarlroot notch by notch, strike the Crystal Golem inside the golden ring and pull the Tuber King out of his field with help from the village. From level 40 you find their tracks and challenge them in Bronze, Silver and Gold."),
+            ("raid", "Boss fights you steer yourself", "In the guild boss fights you run across the map with your thumb, dodge the red circles and switch between melee, ranged and magic. Eight bosses, each with its own tricks – and your guildmates fight along, even when they're offline."),
         ],
         "features_title": "What awaits you",
         "features": [
@@ -840,7 +839,7 @@ IDLE = {
         "fair_title": "Fair to play",
         "fair": [
             ("Free to play", "Every skill, area and boss can be reached without paying."),
-            ("Ads only if you want", "Videos only when you start them, for example for an experience boost."),
+            ("Ads only if you want", "Videos only when you start them, for example to make a garden bed ripe right away."),
             ("No energy system", "Play as long as you like – or not at all for a while."),
             ("Your progress is safe", "Cloud backup and a code to move your progress to a new phone."),
         ],
@@ -850,9 +849,10 @@ IDLE = {
         "faq": [
             ("What is an idle game?", "A game that keeps going without you. You decide what your hero does, and they keep doing it while the app is closed. Check in for a minute or play for an hour – both work."),
             ("When does Bannerfall Idle come out?", "We're about to start the beta on iPhone (TestFlight) and Android (Google Play). The release follows once the feedback is in."),
-            ("What can I only play in the beta?", "The story, the skill bosses, the boss fights on the map and the battleground are new and so far only in the beta. They're still being built – and your feedback shapes them."),
+            ("What can I only play in the beta?", "The skill bosses, the boss fights on the map and the battleground are new and so far only in the beta. The story is out of the game for now while I rewrite it."),
             ("Is it related to Bannerfall: Tiny Battle?", "It comes from the same developer and shares the look, but it's a game of its own with its own progress. You don't need Bannerfall to play it."),
-            ("Does the game cost anything?", "No. Bannerfall Idle is free. The optional one-time “Supporter” purchase extends offline time to 8 hours and adds a few comforts, but everything can be reached by playing."),
+            ("Does the game cost anything?", "No. Bannerfall Idle is free and not pay-to-win. Your hero keeps going for 8 hours while the app is closed. The optional one-time “Supporter” purchase raises that to 12 hours and adds a few extras like more bank space and a 7-day history. Everything that makes your hero stronger comes from playing."),
+            ("Do you use AI?", "Yes, I use AI tools to help with development. Bannerfall Idle is a solo project, and what goes into the game is my decision."),
             ("Which languages are supported?", "English and German. The game follows your device language and can be switched in the settings."),
             ("Who makes Bannerfall Idle?", "Bannerfall Idle is an indie game by Jakob Ehmann from Austria."),
         ],
@@ -891,16 +891,15 @@ IDLE = {
         "how_title": "So funktioniert es",
         "how": [
             ("Tätigkeit wählen", "Holzfällen, Fischen, Schmieden oder ein Kampf – ein Tipp, und dein Held legt los."),
-            ("Handy weglegen", "Dein Held macht weiter, während das Spiel zu ist: bis zu 4 Stunden, mit Unterstützer 8."),
+            ("Handy weglegen", "Dein Held macht weiter, während das Spiel zu ist: bis zu 8 Stunden, mit Unterstützer 12."),
             ("Zurückkommen und wachsen", "Beute einsammeln, Stufen aufsteigen, bessere Ausrüstung schmieden und neue Gebiete freischalten."),
         ],
         "new_title": "Neu im Betatest",
         "new_lead": "Diese Teile entstehen gerade und sind im Betatest schon spielbar. Dein Feedback entscheidet mit, wie sie am Ende aussehen.",
         "new_badge": "Im Betatest",
         "new": [
-            ("story", "Der Sternfresser – eine Geschichte in Kapiteln", "Ein Licht trifft deine Hand, und im Wald liegt eine leuchtende Frau, die nicht weiß, wer sie ist. Die Kapitel 1 bis 4 mit 45 Abenteuern sind spielbar: Du triffst Entscheidungen, die sich die Figuren merken, löst Rätsel und brauchst in jedem Abenteuer deine Fertigkeiten. Weitere Kapitel folgen."),
-            ("skillboss", "Bosse, die du nicht mit dem Schwert besiegst", "Fischen, Holzfällen, Bergbau und Landwirtschaft haben eigene Bosse, und jeder Kampf spielt sich anders: Schlammbart lockst du aus dem Weiher und holst ihn im Drill an Land, Knorrwurz fällst du Kerbe für Kerbe, beim Kristallgolem schlägst du im goldenen Ring zu, und den Knollenkönig ziehst du mit Leuten aus dem Dorf aus dem Acker. Nach dem Sieg in der Geschichte forderst du sie in Bronze, Silber und Gold erneut heraus."),
-            ("raid", "Bosskämpfe, die du selbst steuerst", "Bei den Gildenbossen läufst du mit dem Daumen über die Karte, weichst den roten Kreisen aus und wechselst zwischen Nahkampf, Fernkampf und Magie. Acht Bosse mit eigenen Tricks – und deine Gildenmitglieder kämpfen mit, auch wenn sie offline sind. Die großen Kämpfe der Geschichte laufen genauso."),
+            ("skillboss", "Bosse, die du nicht mit dem Schwert besiegst", "Fischen, Holzfällen, Bergbau, Landwirtschaft und Diebstahl haben eigene Bosse, und jeder Kampf spielt sich anders: Schlammbart lockst du aus dem Weiher und holst ihn im Drill an Land, Knorrwurz fällst du Kerbe für Kerbe, beim Kristallgolem schlägst du im goldenen Ring zu, und den Knollenkönig ziehst du mit Leuten aus dem Dorf aus dem Acker. Ab Stufe 40 findest du ihre Spuren und forderst sie in Bronze, Silber und Gold heraus."),
+            ("raid", "Bosskämpfe, die du selbst steuerst", "Bei den Gildenbossen läufst du mit dem Daumen über die Karte, weichst den roten Kreisen aus und wechselst zwischen Nahkampf, Fernkampf und Magie. Acht Bosse mit eigenen Tricks – und deine Gildenmitglieder kämpfen mit, auch wenn sie offline sind."),
         ],
         "features_title": "Was dich erwartet",
         "features": [
@@ -921,7 +920,7 @@ IDLE = {
         "fair_title": "Fair spielbar",
         "fair": [
             ("Kostenlos", "Jede Fertigkeit, jedes Gebiet und jeder Boss ist ohne Bezahlen erreichbar."),
-            ("Werbung nur, wenn du willst", "Videos nur, wenn du sie startest, etwa für einen EP-Schub."),
+            ("Werbung nur, wenn du willst", "Videos nur, wenn du sie startest, etwa um ein Beet sofort reif zu machen."),
             ("Kein Energiesystem", "Spiel, so lange du willst – oder mal eine Weile gar nicht."),
             ("Dein Fortschritt ist sicher", "Sicherung in der Cloud und ein Code, um den Spielstand aufs neue Handy mitzunehmen."),
         ],
@@ -931,9 +930,10 @@ IDLE = {
         "faq": [
             ("Was ist ein Idle-Spiel?", "Ein Spiel, das ohne dich weiterläuft. Du bestimmst, was dein Held tut, und er macht weiter, auch wenn die App zu ist. Kurz reinschauen oder eine Stunde spielen – beides passt."),
             ("Wann erscheint Bannerfall Idle?", "Der Betatest auf dem iPhone (TestFlight) und unter Android (Google Play) startet in Kürze. Die Veröffentlichung folgt, sobald das Feedback eingearbeitet ist."),
-            ("Was gibt es nur im Betatest?", "Die Geschichte, die Skillbosse, die Bosskämpfe auf der Karte und der Kampfplatz sind neu und bisher nur im Betatest spielbar. Sie werden gerade fertig gebaut – und dein Feedback formt sie mit."),
+            ("Was gibt es nur im Betatest?", "Die Skillbosse, die Bosskämpfe auf der Karte und der Kampfplatz sind neu und bisher nur im Betatest spielbar. Die Geschichte ist vorerst nicht im Spiel, ich schreibe sie neu."),
             ("Hat das etwas mit Bannerfall: Tiny Battle zu tun?", "Es kommt vom selben Entwickler und hat denselben Look, ist aber ein eigenes Spiel mit eigenem Spielstand. Du brauchst Bannerfall nicht, um es zu spielen."),
-            ("Kostet das Spiel etwas?", "Nein. Bannerfall Idle ist kostenlos. Der freiwillige Einmalkauf „Unterstützer“ verlängert die Offline-Zeit auf 8 Stunden und bringt ein paar Annehmlichkeiten, aber alles ist auch durchs Spielen erreichbar."),
+            ("Kostet das Spiel etwas?", "Nein. Bannerfall Idle ist kostenlos und nicht Pay-to-win. Dein Held macht 8 Stunden weiter, während die App zu ist. Der freiwillige Einmalkauf „Unterstützer“ verlängert das auf 12 Stunden und bringt ein paar Extras wie mehr Platz in der Bank und einen Verlauf der letzten 7 Tage. Alles, was deinen Helden stärker macht, bekommst du durchs Spielen."),
+            ("Wird KI verwendet?", "Ja, KI-Werkzeuge unterstützen mich beim Entwickeln. Bannerfall Idle ist ein Ein-Personen-Projekt, und was ins Spiel kommt, entscheide ich."),
             ("Welche Sprachen gibt es?", "Deutsch und Englisch. Das Spiel folgt der Sprache deines Geräts und lässt sich in den Einstellungen umstellen."),
             ("Wer steckt hinter Bannerfall Idle?", "Bannerfall Idle ist ein Indie-Spiel von Jakob Ehmann aus Österreich."),
         ],
@@ -944,7 +944,7 @@ IDLE = {
         "title": "Bannerfall Idle – Idle-Rollenspiel für iPhone & Android",
     },
 }
-IDLE_SHOTS = ["overview", "story_chapter", "story_helm", "sb_grove", "sb_cave", "sb_field", "raid_pick", "fishing", "bank",
+IDLE_SHOTS = ["overview", "sb_grove", "sb_cave", "sb_field", "raid_pick", "fishing", "bank",
               "collection", "exp_result", "boss_fight", "ranking", "friends"]
 
 
@@ -1138,14 +1138,14 @@ def presskit(lang):
 
 
 # Pressekit von Bannerfall Idle (idle/presskit.html, de/idle/presskit.html). ZIP unter presskit/bannerfall_idle_presskit.zip
-# (Bildschirmfotos EN/DE aus dem Spiel, Logo, App-Symbol, Trailer, Steckbrief); Ablauf in /Users/jakob/idle/docs/marketing.md.
-IDLE_RELEASE = {"en": "Open beta on iPhone (TestFlight) and Android (closed test) · release planned for December 22, 2026",
-                "de": "Offener Betatest auf dem iPhone (TestFlight) und unter Android (geschlossener Test) · Start geplant am 22. Dezember 2026"}
-IDLE_PRESS_SHOTS = ["story", "skillboss", "raid", "arena", "offline", "drawer2", "slayer_combat", "boss_fight", "expeditions"]
+# (Bildschirmfotos EN/DE aus dem Spiel, Logo, App-Symbol, Steckbrief; Trailer seit 30.11.2026 entfernt, zeigte die Geschichte); Ablauf in /Users/jakob/idle/docs/marketing.md.
+IDLE_RELEASE = {"en": "Open beta on iPhone (TestFlight) and Android (closed test) · release date to be announced",
+                "de": "Offener Betatest auf dem iPhone (TestFlight) und unter Android (geschlossener Test) · Starttermin folgt"}
+IDLE_PRESS_SHOTS = ["skillboss", "raid", "arena", "offline", "drawer2", "slayer_combat", "boss_fight", "expeditions"]
 IDLE_PRESS = {
     "en": {
         "title": "Press kit – Bannerfall Idle",
-        "lead": "Everything you need to write about Bannerfall Idle. Screenshots, logo and trailer are free to use for coverage.",
+        "lead": "Everything you need to write about Bannerfall Idle. Screenshots and logo are free to use for coverage.",
         "facts_title": "Fact sheet",
         "facts": [
             ("Title", "Bannerfall Idle"),
@@ -1162,16 +1162,15 @@ IDLE_PRESS = {
         "about": [
             "Bannerfall Idle is a relaxed idle RPG for phones. Players pick an activity – chopping trees, mining, fishing, smithing or fighting – and their hero keeps at it, even while the app is closed.",
             "24 skills go all the way to level 99, every target has its own mastery, and what one skill gathers, another turns into gear, food, potions and runes. Heroes fight 45 monsters and bosses with melee, ranged or magic, clear dungeons, send out expeditions and collect 31 rare pets.",
-            "New in the beta: a story told in chapters, “The Star Eater”, with choices the characters remember; skill bosses for fishing, woodcutting, mining and farming, each beaten in its own arena with the skill instead of a sword; and boss fights on a map that players steer themselves, together with their guild.",
+            "New in the beta: skill bosses for fishing, woodcutting, mining, farming and thieving, each beaten in its own arena with the skill instead of a sword; and boss fights on a map that players steer themselves, together with their guild.",
             "The game is fair to play: every skill, area and boss can be reached for free, there is no energy system, and videos only play when the player starts one.",
         ],
         "features_title": "Key features",
         "features": [
             "24 skills to level 99, each target with its own mastery",
-            "Offline progress: up to 4 hours, 8 with the optional Supporter purchase",
+            "Offline progress: up to 8 hours, 12 with the optional Supporter purchase",
             "Melee, ranged and magic: 45 monsters and bosses, five dungeons and a boss lair",
-            "The story “The Star Eater” in chapters (chapters 1–4 in the beta)",
-            "Skill bosses with their own arenas for fishing, woodcutting, mining and farming (beta)",
+            "Skill bosses with their own arenas for fishing, woodcutting, mining, farming and thieving (beta)",
             "Guilds with a weekly guild boss and boss fights on the map (beta)",
             "Market hall, arena, weekly competition and leaderboards",
             "31 pets, 432 items in the collection book, expeditions",
@@ -1179,14 +1178,14 @@ IDLE_PRESS = {
         "dev_title": "About the developer",
         "dev": "Bannerfall Idle is made by Jakob Ehmann, a solo developer from Styria, Austria, who also made the lane battle game Bannerfall: Tiny Battle. Development started on July 3, 2026; the beta has been open on iPhone and Android since November.",
         "dl_title": "Downloads",
-        "dl": [("presskit/bannerfall_idle_presskit.zip", "Everything as ZIP (screenshots EN/DE, logo, app icon, trailer, fact sheet)")],
+        "dl": [("presskit/bannerfall_idle_presskit.zip", "Everything as ZIP (screenshots EN/DE, logo, app icon, fact sheet)")],
         "links_title": "Links",
         "links": [("idle/", "Website"), ("idle/#beta", "Join the beta (iPhone & Android)"), ("index.html", "Bannerfall: Tiny Battle")],
         "shots_title": "Screenshots",
     },
     "de": {
         "title": "Presse – Bannerfall Idle",
-        "lead": "Alles, was du für einen Bericht über Bannerfall Idle brauchst. Screenshots, Logo und Trailer dürfen für die Berichterstattung frei verwendet werden.",
+        "lead": "Alles, was du für einen Bericht über Bannerfall Idle brauchst. Screenshots und Logo dürfen für die Berichterstattung frei verwendet werden.",
         "facts_title": "Steckbrief",
         "facts": [
             ("Titel", "Bannerfall Idle"),
@@ -1203,16 +1202,15 @@ IDLE_PRESS = {
         "about": [
             "Bannerfall Idle ist ein entspanntes Idle-Rollenspiel fürs Handy. Man wählt eine Tätigkeit – Holzfällen, Bergbau, Fischen, Schmieden oder Kämpfen – und der Held macht weiter, auch wenn die App zu ist.",
             "24 Fertigkeiten gehen bis Stufe 99, jedes Ziel hat seine eigene Meisterschaft, und was eine Fertigkeit sammelt, macht eine andere zu Ausrüstung, Essen, Tränken und Runen. Der Held kämpft im Nahkampf, Fernkampf oder mit Magie gegen 45 Gegner und Bosse, räumt Verliese, schickt Expeditionen los und sammelt 31 seltene Begleittiere.",
-            "Neu im Betatest: eine Geschichte in Kapiteln, „Der Sternfresser“, mit Entscheidungen, die sich die Figuren merken; Skillbosse für Fischen, Holzfällen, Bergbau und Landwirtschaft, die man jeweils in einer eigenen Arena mit der Fertigkeit statt mit dem Schwert besiegt; und Bosskämpfe auf einer Karte, die man selbst steuert, zusammen mit der eigenen Gilde.",
+            "Neu im Betatest: Skillbosse für Fischen, Holzfällen, Bergbau, Landwirtschaft und Diebstahl, die man jeweils in einer eigenen Arena mit der Fertigkeit statt mit dem Schwert besiegt; und Bosskämpfe auf einer Karte, die man selbst steuert, zusammen mit der eigenen Gilde.",
             "Das Spiel ist fair: Jede Fertigkeit, jedes Gebiet und jeder Boss ist kostenlos erreichbar, es gibt kein Energiesystem, und Videos laufen nur, wenn man selbst eines startet.",
         ],
         "features_title": "Das Wichtigste",
         "features": [
             "24 Fertigkeiten bis Stufe 99, jedes Ziel mit eigener Meisterschaft",
-            "Offline-Fortschritt: bis zu 4 Stunden, mit dem freiwilligen Unterstützer-Kauf 8",
+            "Offline-Fortschritt: bis zu 8 Stunden, mit dem freiwilligen Unterstützer-Kauf 12",
             "Nahkampf, Fernkampf und Magie: 45 Gegner und Bosse, fünf Verliese und ein Hort der Bosse",
-            "Die Geschichte „Der Sternfresser“ in Kapiteln (Kapitel 1–4 im Betatest)",
-            "Skillbosse mit eigenen Arenen für Fischen, Holzfällen, Bergbau und Landwirtschaft (Betatest)",
+            "Skillbosse mit eigenen Arenen für Fischen, Holzfällen, Bergbau, Landwirtschaft und Diebstahl (Betatest)",
             "Gilden mit wöchentlichem Gildenboss und Bosskämpfen auf der Karte (Betatest)",
             "Markthalle, Arena, Wochen-Wettbewerb und Ranglisten",
             "31 Begleittiere, 432 Gegenstände im Sammelbuch, Expeditionen",
@@ -1220,7 +1218,7 @@ IDLE_PRESS = {
         "dev_title": "Über den Entwickler",
         "dev": "Bannerfall Idle macht Jakob Ehmann, ein Solo-Entwickler aus der Steiermark, Österreich, von dem auch das Lane-Battle-Spiel Bannerfall: Tiny Battle stammt. Die Entwicklung begann am 3. Juli 2026; seit November läuft der Betatest auf dem iPhone und unter Android.",
         "dl_title": "Downloads",
-        "dl": [("presskit/bannerfall_idle_presskit.zip", "Alles als ZIP (Screenshots DE/EN, Logo, App-Symbol, Trailer, Steckbrief)")],
+        "dl": [("presskit/bannerfall_idle_presskit.zip", "Alles als ZIP (Screenshots DE/EN, Logo, App-Symbol, Steckbrief)")],
         "links_title": "Links",
         "links": [("idle/", "Website"), ("idle/#beta", "Beim Betatest mitmachen (iPhone & Android)"), ("index.html", "Bannerfall: Tiny Battle")],
         "shots_title": "Screenshots",
