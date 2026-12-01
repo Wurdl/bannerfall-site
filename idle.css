@@ -21,7 +21,7 @@ main.idle { overflow-x: clip; }
   pointer-events: none;
 }
 .idle .float.f1 { width: 34%; left: -20%; top: -8%; transform: rotate(-8deg); animation-delay: -1s; }
-.idle .float.f2 { width: 32%; right: -16%; bottom: 4%; animation-delay: -3s; }
+.idle .float.f2 { width: 30%; right: -4%; bottom: 2%; animation-delay: -3s; }
 .idle .float.f3 { width: 22%; left: -8%; bottom: -2%; animation-duration: 4s; }
 @keyframes bob {
   0%, 100% { translate: 0 0; }
@@ -124,7 +124,7 @@ main.idle { overflow-x: clip; }
 
 @media (max-width: 820px) {
   .idle .float.f1 { left: -10%; top: -4%; width: 30%; }
-  .idle .float.f2 { right: -6%; width: 28%; }
+  .idle .float.f2 { right: 0; width: 26%; }
   .idle .float.f3 { left: -2%; width: 20%; }
   .xp { grid-template-columns: 1fr; gap: 16px; padding: 20px 14px; }
   .xp-phone { position: static; width: min(240px, 64vw); margin: 0 auto; }
