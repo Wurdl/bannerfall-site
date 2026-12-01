@@ -2,6 +2,7 @@
 """Erzeugt die statischen Seiten von bannerfall-tinybattle.com (Englisch im Wurzelordner, Deutsch unter /de/).
 Aufruf: python3 build.py  – danach committen und pushen (GitHub Pages)."""
 import hashlib
+import json
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -20,8 +21,10 @@ APP_STORE_URL = "https://apps.apple.com/app/id6824882107"
 DISCORD_URL = "https://discord.gg/FheVjeFyn"
 # Kennung der style.css im Link, damit Browser nach Änderungen nicht die alte Fassung aus dem Zwischenspeicher nehmen.
 CSS_VERSION = hashlib.sha1(open(os.path.join(ROOT, "style.css"), "rb").read()).hexdigest()[:8]
+# Eigene Stile nur für Bannerfall Idle (idle.css), damit die Seiten von Bannerfall: Tiny Battle gleich bleiben.
+IDLE_CSS_VERSION = hashlib.sha1(open(os.path.join(ROOT, "idle.css"), "rb").read()).hexdigest()[:8]
 UPDATED = {"en": "November 8, 2026", "de": "8. November 2026"}
-UPDATED_IDLE = {"en": "November 7, 2026", "de": "7. November 2026"}
+UPDATED_IDLE = {"en": "December 1, 2026", "de": "1. Dezember 2026"}
 
 T = {
     "en": {
@@ -61,6 +64,7 @@ def page(lang, file, title, body, description="", idle=False):
         "../" + {"index.html": "", "support.html": "support.html", "datenschutz.html": "privacy.html", "impressum.html": "imprint.html", "idle-datenschutz.html": "idle-privacy.html", "presskit.html": "presskit.html"}.get(file, "index.html")
     if idle:
         alt = ("../de/idle/" if lang == "en" else "../../idle/") + ("" if file == "index.html" else file)
+    extra_css = f'\n<link rel="stylesheet" href="{p}idle.css?v={IDLE_CSS_VERSION}">' if idle else ""
     html = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -76,7 +80,7 @@ def page(lang, file, title, body, description="", idle=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}style.css?v={CSS_VERSION}">
+<link rel="stylesheet" href="{p}style.css?v={CSS_VERSION}">{extra_css}
 </head>
 <body>
 <div class="wrap">
@@ -694,6 +698,7 @@ def privacy_idle(lang):
             ("Link code from “Link device” (valid for 15 minutes)", "Connecting another device to your save game", "Art. 6(1)(b) GDPR"),
             ("Player name you choose, player number (shown as “Player ID” in the game, derived from the anonymous player ID), experience per skill, defeated enemies, quest points, current activity, guild", "Public rankings, weekly contest, finding and adding friends", "Art. 6(1)(b) GDPR"),
             ("Guild data: guild name, members and their roles, invitations and join requests, contributions to weekly goal, guild boss and raid, guild news (e.g. level 99 reached) and congratulations", "Playing together in a guild", "Art. 6(1)(b) GDPR"),
+            ("Hourly summary for this website: the 10 players with the highest total level (player name, guild name, total level), the 5 best guilds of the week (guild name, points), the latest guild news (player name, e.g. “level 99 in Fishing”), and counts without names (how many players are active, what is being trained, experience per skill this week)", "Showing on bannerfall-tinybattle.com/idle what is happening in the game", "Art. 6(1)(f) GDPR (legitimate interest in presenting the game)"),
             ("Cheers between friends (who, day), points in the weekend world boss", "Social features of the game", "Art. 6(1)(b) GDPR"),
             ("Market hall: your offers (item, quantity, price, your player name) and sales", "Trading items with other players", "Art. 6(1)(b) GDPR"),
             ("Advertising data processed by Google AdMob (see section 4)", "Showing optional reward videos", "Art. 6(1)(a) GDPR (consent) for personalized ads; otherwise Art. 6(1)(f) GDPR"),
@@ -706,7 +711,7 @@ def privacy_idle(lang):
 <p>{ADDRESS}<br>Email: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <h2>2. Data processed by the game</h2>
 <div class="table-scroll"><table><tr><th>Data</th><th>Purpose</th><th>Legal basis</th></tr>{table}</table></div>
-<p>The game does <strong>not</strong> collect your real name, email address, phone number, contacts or location. There is no chat. <strong>Visible to other players</strong> are your player name, your player number, your rankings and experience, your current activity (for friends), your guild and its news, and your market offers. Please don't use your real name as player name or guild name. The game contains <strong>no analytics or tracking</strong>: a few game events (e.g. video watched, purchase) are only counted on your device and are not transmitted. On iOS the game does not ask for permission to track you across apps (App Tracking Transparency); the advertising identifier (IDFA) is therefore not available to the game or to AdMob. On Android, AdMob may use the Android advertising ID (see section 4); you can reset or delete it at any time in your device settings. On iOS the player ID and sign-in token are additionally stored in your device's keychain, so your save game can be restored after reinstalling the app; this data stays on your device.</p>
+<p>The game does <strong>not</strong> collect your real name, email address, phone number, contacts or location. There is no chat. <strong>Visible to other players</strong> are your player name, your player number, your rankings and experience, your current activity (for friends), your guild and its news, and your market offers. The top of the rankings, the best guilds and guild news can also appear on this website. Please don't use your real name as player name or guild name. The game contains <strong>no analytics or tracking</strong>: a few game events (e.g. video watched, purchase) are only counted on your device and are not transmitted. On iOS the game does not ask for permission to track you across apps (App Tracking Transparency); the advertising identifier (IDFA) is therefore not available to the game or to AdMob. On Android, AdMob may use the Android advertising ID (see section 4); you can reset or delete it at any time in your device settings. On iOS the player ID and sign-in token are additionally stored in your device's keychain, so your save game can be restored after reinstalling the app; this data stays on your device.</p>
 <h2>3. Google Firebase</h2>
 <p>Save games, link codes, rankings, guild, friend and market data are stored with Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) in the data center <strong>Frankfurt am Main (europe-west3)</strong>. Google acts as processor. A transfer to third countries cannot be completely ruled out for Google services; Google relies on the EU-US Data Privacy Framework and standard contractual clauses.</p>
 <h2>4. Advertising (Google AdMob)</h2>
@@ -732,6 +737,7 @@ def privacy_idle(lang):
             ("Code aus „Gerät verbinden“ (15 Minuten gültig)", "Verbinden eines weiteren Geräts mit deinem Spielstand", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Selbst gewählter Spielername, Spieler-Nr. (aus der Spieler-Kennung abgeleitet), Erfahrung je Fertigkeit, besiegte Gegner, Abenteuer-Punkte, aktuelle Tätigkeit, Gilde", "Öffentliche Ranglisten, Wochen-Wettbewerb, Freunde finden und hinzufügen", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Gilden-Daten: Gildenname, Mitglieder und ihre Rollen, Einladungen und Beitrittsanfragen, Beiträge zu Wochenziel, Gildenboss und Raid, Gilden-Meldungen (z. B. Stufe 99 erreicht) und Glückwünsche", "Gemeinsames Spielen in einer Gilde", "Art. 6 Abs. 1 lit. b DSGVO"),
+            ("Stündliche Zusammenfassung für diese Website: die 10 Spieler mit der höchsten Gesamtstufe (Spielername, Gildenname, Gesamtstufe), die 5 besten Gilden der Woche (Gildenname, Punkte), die neuesten Gilden-Meldungen (Spielername, z. B. „Stufe 99 in Fischen“) sowie Zahlen ohne Namen (wie viele Spieler aktiv sind, was trainiert wird, Erfahrung je Fertigkeit in dieser Woche)", "Auf bannerfall-tinybattle.com/idle zeigen, was im Spiel los ist", "Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, das Spiel vorzustellen)"),
             ("Anfeuern unter Freunden (wer, an welchem Tag), Punkte beim Weltboss am Wochenende", "Gemeinsame Funktionen des Spiels", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Markthalle: deine Angebote (Gegenstand, Menge, Preis, dein Spielername) und Verkäufe", "Handel mit anderen Spielern", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Werbedaten, verarbeitet von Google AdMob (siehe Abschnitt 4)", "Anzeige freiwilliger Belohnungs-Videos", "Art. 6 Abs. 1 lit. a DSGVO (Einwilligung) für personalisierte Werbung, sonst Art. 6 Abs. 1 lit. f DSGVO"),
@@ -744,7 +750,7 @@ def privacy_idle(lang):
 <p>{ADDRESS.replace(" / Austria", "")}<br>E-Mail: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <h2>2. Welche Daten das Spiel verarbeitet</h2>
 <div class="table-scroll"><table><tr><th>Daten</th><th>Zweck</th><th>Rechtsgrundlage</th></tr>{table}</table></div>
-<p>Das Spiel erhebt <strong>keine</strong> echten Namen, E-Mail-Adressen, Telefonnummern, Kontakte oder Standortdaten. Es gibt keinen Chat. <strong>Für andere Spieler sichtbar</strong> sind dein Spielername, deine Spieler-Nr., deine Ranglisten-Plätze und Erfahrung, deine aktuelle Tätigkeit (für Freunde), deine Gilde und ihre Meldungen sowie deine Angebote in der Markthalle. Bitte verwende keinen echten Namen als Spieler- oder Gildennamen. Das Spiel enthält <strong>keine Statistik oder Nachverfolgung</strong>: Einige Spielereignisse (z. B. Video angesehen, Kauf) werden nur auf deinem Gerät gezählt und nicht übertragen. Unter iOS fragt das Spiel nicht nach der Erlaubnis, dich app-übergreifend zu verfolgen (App Tracking Transparency); die Werbe-ID (IDFA) steht dem Spiel und AdMob daher nicht zur Verfügung. Unter Android kann AdMob die Android-Werbe-ID verwenden (siehe Abschnitt 4); du kannst sie jederzeit in den Geräteeinstellungen zurücksetzen oder löschen. Unter iOS liegen Spieler-Kennung und Anmelde-Token zusätzlich im Schlüsselbund deines Geräts, damit der Spielstand nach dem Neuinstallieren zurückkommt; diese Daten bleiben auf deinem Gerät.</p>
+<p>Das Spiel erhebt <strong>keine</strong> echten Namen, E-Mail-Adressen, Telefonnummern, Kontakte oder Standortdaten. Es gibt keinen Chat. <strong>Für andere Spieler sichtbar</strong> sind dein Spielername, deine Spieler-Nr., deine Ranglisten-Plätze und Erfahrung, deine aktuelle Tätigkeit (für Freunde), deine Gilde und ihre Meldungen sowie deine Angebote in der Markthalle. Die Spitze der Rangliste, die besten Gilden und Gilden-Meldungen können auch auf dieser Website erscheinen. Bitte verwende keinen echten Namen als Spieler- oder Gildennamen. Das Spiel enthält <strong>keine Statistik oder Nachverfolgung</strong>: Einige Spielereignisse (z. B. Video angesehen, Kauf) werden nur auf deinem Gerät gezählt und nicht übertragen. Unter iOS fragt das Spiel nicht nach der Erlaubnis, dich app-übergreifend zu verfolgen (App Tracking Transparency); die Werbe-ID (IDFA) steht dem Spiel und AdMob daher nicht zur Verfügung. Unter Android kann AdMob die Android-Werbe-ID verwenden (siehe Abschnitt 4); du kannst sie jederzeit in den Geräteeinstellungen zurücksetzen oder löschen. Unter iOS liegen Spieler-Kennung und Anmelde-Token zusätzlich im Schlüsselbund deines Geräts, damit der Spielstand nach dem Neuinstallieren zurückkommt; diese Daten bleiben auf deinem Gerät.</p>
 <h2>3. Google Firebase</h2>
 <p>Spielstände, Verbindungscodes, Ranglisten-, Gilden-, Freundes- und Markthallen-Daten werden bei Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) im Rechenzentrum <strong>Frankfurt am Main (europe-west3)</strong> gespeichert. Google ist Auftragsverarbeiter. Eine Übermittlung in Drittländer kann bei Google-Diensten nicht vollständig ausgeschlossen werden; Google stützt sich dafür auf das EU-US Data Privacy Framework und Standardvertragsklauseln.</p>
 <h2>4. Werbung (Google AdMob)</h2>
@@ -946,6 +952,182 @@ IDLE = {
 }
 IDLE_SHOTS = ["overview", "sb_grove", "sb_cave", "sb_field", "raid_pick", "fishing", "bank",
               "collection", "exp_result", "boss_fight", "ranking", "friends"]
+# Figuren aus dem Spiel (eigene Bilder des Idle-Projekts, tools/icons/ai/monsters und …/pets, mit sips -Z verkleinert und
+# mit cwebp nach img/idle/art/*.webp). Bosse: (Datei, Deutsch, Englisch, Art 0 = Hort, 1 = Gildenboss).
+IDLE_BOSSES = [
+    ("boss_warlord", "Grollzahn, der Kriegsfürst", "Grudgefang, the Warlord", 0),
+    ("boss_bastion", "Die Wandelnde Bastion", "The Walking Bastion", 0),
+    ("boss_eye", "Das Auge der Leere", "The Eye of the Void", 0),
+    ("boss_thorn", "Die Dornenmutter", "The Thorn Mother", 0),
+    ("boss_slag", "Der Schlackenkoloss", "The Slag Colossus", 0),
+    ("boss_wyrm", "Der Frostwyrm", "The Frost Wyrm", 0),
+    ("boss_harpy", "Die Sturmharpyie", "The Storm Harpy", 0),
+    ("gb_butcher", "Schlächter Grimmzahn", "Grimtooth the Butcher", 1),
+    ("gb_swamp_king", "Sumpfkönig Quorr", "Bog King Quorr", 1),
+    ("gb_ore_giant", "Erzriese Gorm", "Gorm the Ore Giant", 1),
+    ("gb_bone_wing", "Die Knochenschwinge", "The Bonewing", 1),
+    ("gb_ember_lord", "Glutfürst Brazor", "Ember Lord Brazor", 1),
+    ("gb_ice_empress", "Eiskaiserin Nivara", "Ice Empress Nivara", 1),
+    ("gb_nightblood", "Graf Nachtblut", "Count Nightblood", 1),
+    ("gb_void_maw", "Der Schlund der Leere", "The Void Maw", 1),
+]
+IDLE_PETS = [
+    ("pet_woodcutting", "Specht", "Woodpecker"), ("pet_fishing", "Fischotter", "Otter"), ("pet_mining", "Maulwurf", "Mole"),
+    ("pet_smithing", "Feuersalamander", "Fire Salamander"), ("pet_cooking", "Küchenmaus", "Kitchen Mouse"),
+    ("pet_boss_wyrm", "Frostwürmchen", "Frost Wyrmling"), ("pet_attack", "Wolfswelpe", "Wolf Pup"),
+    ("pet_strength", "Bärenjunges", "Bear Cub"), ("pet_defence", "Schildkröte", "Tortoise"), ("pet_hitpoints", "Hamster", "Hamster"),
+    ("pet_ranged", "Falke", "Falcon"), ("pet_magic", "Eule", "Owl"), ("pet_boss_harpy", "Sturmküken", "Storm Chick"),
+    ("pet_fletching", "Gans", "Goose"), ("pet_runecrafting", "Rabe", "Raven"), ("pet_enchanting", "Glühwürmchen", "Firefly"),
+    ("pet_firemaking", "Rotfuchs", "Red Fox"), ("pet_boss_eye", "Leerenäuglein", "Little Void Eye"), ("pet_prayer", "Taube", "Dove"),
+    ("pet_thieving", "Elster", "Magpie"), ("pet_hunting", "Luchs", "Lynx"), ("pet_agility", "Eichhörnchen", "Squirrel"),
+    ("pet_boss_slag", "Schlackenbröckchen", "Slag Pebble"), ("pet_crafting", "Waschbär", "Raccoon"),
+    ("pet_construction", "Biber", "Beaver"), ("pet_farming", "Kaninchen", "Rabbit"), ("pet_herblore", "Laubfrosch", "Tree Frog"),
+    ("pet_boss_warlord", "Grollzähnchen", "Little Grudgefang"), ("pet_slayer", "Spürhund", "Bloodhound"),
+    ("pet_boss_bastion", "Wandelndes Türmchen", "Walking Turret"), ("pet_boss_thorn", "Dornenspinnchen", "Little Thornling"),
+]
+IDLE_EXTRA = {
+    "en": {
+        "explore_hint": "Tap a topic to see it in the game.",
+        "bosses_title": "Who's waiting for you",
+        "bosses_lead": "Seven bosses live in the Boss Lair, and each one wants a different combat style. On Sundays your guild takes on one of eight guild bosses together.",
+        "kinds": ["Boss Lair", "Guild boss"],
+        "pets_title": "31 pets to find",
+        "pets_lead": "Each pet has its own bonus. They turn up while you chop, fish or fight, offline too. The woodpecker is a 1 in 252,000 find.",
+        "live_title": "Live from the game",
+        "live_lead": "Updated every hour from the game server.",
+        "live_players": "{p} players · {a} active in the last hour",
+        "live_ago": ["updated just now", "updated {m} min ago", "updated {h} h ago"],
+        "live_top": "Highest total level", "live_guilds": "Guilds this week", "live_now": "Being trained right now",
+        "live_wxp": "XP this week, by skill", "live_feed": "Latest achievements", "live_lv": "Level {n}",
+        "live_pts": "{n} points", "live_none": "Not enough players online yet.",
+        "feed": {"lv99": "{n} reached level 99 in {x}", "cape": "{n} earned the {x} cape", "pet": "{n} found a pet: {x}", "unique": "{n} got {x}"},
+        "ago": ["just now", "{m} min ago", "{h} h ago", "{d} d ago"],
+    },
+    "de": {
+        "explore_hint": "Tipp auf ein Thema, dann siehst du es im Spiel.",
+        "bosses_title": "Wer auf dich wartet",
+        "bosses_lead": "Im Hort warten sieben Bosse, und jeder will einen anderen Kampfstil. Sonntags stellt sich deine Gilde gemeinsam einem von acht Gildenbossen.",
+        "kinds": ["Hort der Bosse", "Gildenboss"],
+        "pets_title": "31 Begleittiere zum Finden",
+        "pets_lead": "Jedes Begleittier hat seinen eigenen Bonus. Sie tauchen beim Holzfällen, Fischen oder im Kampf auf, auch offline. Den Specht findest du mit einer Chance von 1 zu 252.000.",
+        "live_title": "Live aus dem Spiel",
+        "live_lead": "Jede Stunde neu vom Spielserver.",
+        "live_players": "{p} Spieler · {a} in der letzten Stunde aktiv",
+        "live_ago": ["gerade aktualisiert", "vor {m} Min. aktualisiert", "vor {h} Std. aktualisiert"],
+        "live_top": "Höchste Gesamtstufe", "live_guilds": "Gilden dieser Woche", "live_now": "Wird gerade trainiert",
+        "live_wxp": "Erfahrung dieser Woche je Fertigkeit", "live_feed": "Neueste Erfolge", "live_lv": "Stufe {n}",
+        "live_pts": "{n} Punkte", "live_none": "Noch zu wenige Spieler online.",
+        "feed": {"lv99": "{n} erreicht Stufe 99 in {x}", "cape": "{n} trägt jetzt den Umhang für {x}", "pet": "{n} hat ein Begleittier gefunden: {x}", "unique": "{n} hat {x} erbeutet"},
+        "ago": ["gerade eben", "vor {m} Min.", "vor {h} Std.", "vor {d} Tagen"],
+    },
+}
+# Seitenwechsel der Funktionen (Bild im Handy wechselt mit dem gewählten Thema), dazu sanftes Weiterschalten,
+# solange niemand selbst tippt.
+IDLE_JS = """document.querySelectorAll('.xp').forEach(function (x) {
+  var items = x.querySelectorAll('.xp-item'), pics = x.querySelectorAll('.xp-phone img'), text = x.querySelector('.xp-text');
+  var cur = 0, touched = false, seen = false;
+  function show(i, user) {
+    cur = i;
+    items.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    pics.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+    if (text) text.textContent = items[i].querySelector('span').textContent;
+    if (user) {
+      touched = true;
+      // Am Handy liegt die Themenleiste waagrecht: das gewählte Thema in die Mitte holen.
+      var list = items[i].parentNode;
+      if (list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: items[i].offsetLeft - (list.clientWidth - items[i].offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }
+  items.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }, { threshold: 0.4 }).observe(x);
+  setInterval(function () { if (seen && !touched && !document.hidden) show((cur + 1) % items.length, false); }, 6000);
+});
+"""
+
+# Live aus dem Spiel: liest site/live (schreibt die Cloud Function siteHourly des Idle-Projekts jede Stunde, öffentlich
+# lesbar). Sichtbar, wenn IDLE_LIVE an ist oder die Adresse ?live=1 enthält (zum Ansehen vor dem Store-Start).
+# Keine Anmeldung, kein Schlüssel: Firestore erlaubt das Lesen dieses einen Dokuments ohne Konto. Alles nur als Text.
+IDLE_LIVE = False
+IDLE_LIVE_URL = "https://firestore.googleapis.com/v1/projects/bannerfall-idle/databases/(default)/documents/site/live"
+LIVE_JS = """(function () {
+  var box = document.getElementById('live');
+  if (!box || !window.fetch) return;
+  if (box.getAttribute('data-show') !== '1' && !/[?&]live=1/.test(location.search)) return;
+  var T = JSON.parse(document.getElementById('live-t').textContent), de = box.getAttribute('data-lang') === 'de';
+  var fmt = function (n) { return Number(n).toLocaleString(de ? 'de-DE' : 'en-GB'); };
+  var fill = function (t, o) { return t.replace(/\\{(\\w)\\}/g, function (_, k) { return o[k]; }); };
+  function val(v) {
+    if (!v) return null;
+    if ('mapValue' in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = val(f[k]); return o; }
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(val);
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return v.doubleValue;
+    if ('stringValue' in v) return v.stringValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    return null;
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function ago(ms, t) {
+    var m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    if (m < 2) return t[0];
+    if (m < 60) return fill(t[1], { m: m });
+    if (m < 2880 || t.length < 4) return fill(t[2], { h: Math.round(m / 60) });
+    return fill(t[3], { d: Math.round(m / 1440) });
+  }
+  function name(d, id) { var n = (d.names || {})[id]; return n ? n[de ? 0 : 1] : id; }
+  function bars(list, d, value, label) {
+    var ul = el('ul', 'bars'), max = list.reduce(function (a, r) { return Math.max(a, value(r)); }, 1);
+    list.forEach(function (r) {
+      var li = el('li'), bar = el('span', 'bar');
+      li.appendChild(el('span', 'bl', name(d, r.id)));
+      bar.style.setProperty('--w', (100 * value(r) / max).toFixed(1) + '%');
+      li.appendChild(bar);
+      li.appendChild(el('span', 'bv', label(r)));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  function card(id, node) { var c = document.getElementById(id); c.appendChild(node); c.hidden = false; }
+  fetch('""" + IDLE_LIVE_URL + r"""', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (doc) {
+    var d = val({ mapValue: { fields: doc.fields || {} } });
+    if (!d.at || Date.now() - d.at > 3 * 86400000) return;
+    document.getElementById('live-meta').textContent = fill(T.players, { p: fmt(d.players || 0), a: fmt(d.active || 0) }) + ' · ' + ago(d.at, T.upd);
+    if ((d.top || []).length) {
+      var ol = el('ol', 'rank');
+      d.top.forEach(function (r) {
+        var li = el('li'), who = el('span', 'who');
+        who.appendChild(el('b', '', r.n || '?'));
+        if (r.g) who.appendChild(el('small', '', r.g));
+        li.appendChild(who);
+        li.appendChild(el('span', 'val', fill(T.lv, { n: fmt(r.lv) })));
+        ol.appendChild(li);
+      });
+      card('live-top', ol);
+    }
+    if ((d.guilds || []).length) {
+      var og = el('ol', 'rank');
+      d.guilds.forEach(function (g) { var li = el('li'); li.appendChild(el('b', 'who', g.n || '?')); li.appendChild(el('span', 'val', fill(T.pts, { n: fmt(g.s) }))); og.appendChild(li); });
+      card('live-guilds', og);
+    }
+    card('live-now', (d.acts || []).length ? bars(d.acts.slice(0, 8), d, function (r) { return r.n; }, function (r) { return fmt(r.n); }) : el('p', 'none', T.none));
+    if ((d.wxp || []).length) card('live-wxp', bars(d.wxp, d, function (r) { return r.xp; }, function (r) { return fmt(r.xp); }));
+    if ((d.feed || []).length) {
+      var uf = el('ul', 'feed');
+      d.feed.forEach(function (f) {
+        var t = T.feed[f.k];
+        if (!t) return;
+        var li = el('li');
+        li.appendChild(el('span', '', fill(t, { n: f.n || '?', x: de ? f.de : f.en })));
+        li.appendChild(el('small', '', ago(f.at, T.ago)));
+        uf.appendChild(li);
+      });
+      card('live-feed', uf);
+    }
+    box.hidden = false;
+  }).catch(function () {});
+})();
+"""
 
 
 def idle(lang):
@@ -986,12 +1168,32 @@ def idle(lang):
                   f'<div class="bcard android"><h3>Android</h3><ol class="asteps">{android}</ol></div>')
     facts = "".join(f'<div class="fact"><b>{n}</b><span>{t}</span></div>' for n, t in h["facts"])
     how = "".join(f'<li class="step"><span class="num">{gold_face(p, i + 1)}</span><h3>{t}</h3><p>{x}</p></li>' for i, (t, x) in enumerate(h["how"]))
-    # Bild links/rechts im Wechsel, fortlaufend nach den Zeilen von „Neu im Betatest“.
-    feats = "".join(
-        f'<article class="row{" flip" if (i + len(h["new"])) % 2 else ""}"><div class="shot"><img src="{img(n)}" alt="{t}" loading="lazy" width="720" height="1280"></div>'
-        f'<div class="copy"><h3>{t}</h3><p>{x}</p></div></article>'
-        for i, (n, t, x) in enumerate(h["features"])
-    )
+    # Funktionen als Themenliste mit einem Handy: das gewählte Thema zeigt sein Bild (Begleittiere haben einen eigenen Abschnitt).
+    x = IDLE_EXTRA[lang]
+    fl = [f for f in h["features"] if f[0] != "pet"]
+    xp_pics = "".join(f'<img src="{img(n)}" alt="{t}"{"" if i == 0 else " loading=\"lazy\""} width="720" height="1280"{" class=\"on\"" if i == 0 else ""}>'
+                      for i, (n, t, _) in enumerate(fl))
+    xp_items = "".join(f'<button type="button" role="tab" class="xp-item{" on" if i == 0 else ""}" aria-selected="{"true" if i == 0 else "false"}"><b>{t}</b><span>{d}</span></button>'
+                       for i, (_, t, d) in enumerate(fl))
+    feats = (f'<div class="xp"><div class="xp-phone"><div class="phone">{xp_pics}</div></div>'
+             f'<div class="xp-side"><p class="xp-hint">{x["explore_hint"]}</p><div class="xp-list" role="tablist">{xp_items}</div>'
+             f'<p class="xp-text">{fl[0][2]}</p></div></div>')
+    k = 1 if lang == "en" else 0
+    bosses = "".join(f'<figure class="boss k{b[3]}"><img src="{p}img/idle/art/{b[0]}.webp" alt="" loading="lazy" width="220" height="220">'
+                     f'<figcaption><b>{b[1 + k]}</b><span>{x["kinds"][b[3]]}</span></figcaption></figure>' for b in IDLE_BOSSES)
+    pet_one = "".join(f'<li><img src="{p}img/idle/art/{a}.webp" alt="{(de, en)[k]}" title="{(de, en)[k]}" loading="lazy" width="160" height="160"></li>'
+                      for a, de, en in IDLE_PETS)
+    # Zweimal hintereinander, damit das Band nahtlos durchläuft (zweite Hälfte für Vorleseprogramme ausgeblendet).
+    pets = f'<ul class="pet-band">{pet_one}</ul><ul class="pet-band" aria-hidden="true">{pet_one}</ul>'
+    # Live aus dem Spiel: leere Karten, das Skript (LIVE_JS) füllt sie und blendet den Abschnitt erst mit Daten ein.
+    live_t = json.dumps({"players": x["live_players"], "upd": x["live_ago"], "lv": x["live_lv"], "pts": x["live_pts"],
+                         "none": x["live_none"], "feed": x["feed"], "ago": x["ago"]}, ensure_ascii=False).replace("</", "<\\/")
+    lcard = lambda i, t, wide="": f'<div class="lcard{wide}" id="live-{i}" hidden><h3>{t}</h3></div>'
+    live = (f'<section class="live" id="live" hidden data-show="{1 if IDLE_LIVE else 0}" data-lang="{lang}"><h2>{x["live_title"]}</h2>'
+            f'<p class="section-lead">{x["live_lead"]} <span id="live-meta"></span></p><div class="live-grid">'
+            + lcard("top", x["live_top"]) + '<div class="lcol">' + lcard("now", x["live_now"]) + lcard("guilds", x["live_guilds"]) + '</div>'
+            + lcard("wxp", x["live_wxp"], " wide") + lcard("feed", x["live_feed"], " wide")
+            + f'</div><script type="application/json" id="live-t">{live_t}</script></section>')
     # Neu im Betatest: wie die Zeilen oben, mit Hinweis „Im Betatest“ über der Überschrift.
     news = "".join(
         f'<article class="row{" flip" if i % 2 else ""}"><div class="shot"><img src="{img(n)}" alt="{t}" loading="lazy" width="720" height="1280"></div>'
@@ -1004,10 +1206,6 @@ def idle(lang):
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in h["faq"])
     body = f"""
 <main class="idle">
-<style>/* Abschnitt „Neu im Betatest“ (nur diese Seite, damit style.css und die Bannerfall-Seiten gleich bleiben) */
-.idle .new .badge {{ display: inline-block; margin: 0 0 10px; padding: 3px 12px; border-radius: 999px; border: 2px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; }}
-.idle .new .row {{ border-color: rgba(255, 211, 77, 0.45); }}
-</style>
 <section class="hero">
 <div>
 <span class="tag">{gold_face(p, h["tag_open" if is_open else "tag_soon"])}</span>
@@ -1017,6 +1215,9 @@ def idle(lang):
 <div class="cta"><a class="btn gold" href="#beta">{gold_face(p, h["end_cta"])}</a><a class="btn ghost" href="#features">{h["cta"]}</a></div>
 </div>
 <div class="phones">
+<img class="float f1" src="{p}img/idle/art/boss_wyrm.webp" alt="" width="220" height="220">
+<img class="float f2" src="{p}img/idle/art/sb_golem.webp" alt="" width="220" height="220">
+<img class="float f3" src="{p}img/idle/art/pet_fishing.webp" alt="" width="160" height="160">
 <div class="phone back"><img src="{img("drawer2")}" alt="" width="720" height="1280"></div>
 <div class="phone"><img src="{img("slayer_combat")}" alt="Bannerfall Idle" width="720" height="1280"></div>
 </div>
@@ -1024,14 +1225,17 @@ def idle(lang):
 <section class="facts">{facts}</section>
 <section><h2>{h["how_title"]}</h2><ol class="steps">{how}</ol></section>
 <section id="new" class="new"><h2>{h["new_title"]}</h2><p class="section-lead">{h["new_lead"]}</p><div class="rows">{news}</div></section>
-<section id="features"><h2>{h["features_title"]}</h2><div class="rows">{feats}</div></section>
+<section id="features" class="explore"><h2>{h["features_title"]}</h2>{feats}</section>
+<section class="bosses"><h2>{x["bosses_title"]}</h2><p class="section-lead">{x["bosses_lead"]}</p><div class="boss-grid">{bosses}</div></section>
+<section class="pets"><h2>{x["pets_title"]}</h2><p class="section-lead">{x["pets_lead"]}</p><div class="pet-strip">{pets}</div></section>
+{live}
 <section class="slider"><div class="slider-head"><h2>{h["shots_title"]}</h2><div class="arrows"><button type="button" class="arrow" data-dir="-1" aria-label="{h["prev"]}">{gold_face(p, "‹")}</button><button type="button" class="arrow" data-dir="1" aria-label="{h["next"]}">{gold_face(p, "›")}</button></div></div><div class="gallery">{shots}</div><div class="dots">{dots}</div></section>
 <section><h2>{h["fair_title"]}</h2><div class="features four">{fair}</div></section>
 <section class="beta" id="beta"><h2>{h["beta_title"]}</h2><p class="section-lead">{h["beta_lead"]}</p><div class="bcards">{beta_cards}</div></section>
 <section class="faq"><h2>{h["faq_title"]}</h2>{faq}</section>
 <section class="final"><h2>{h["end_title"]}</h2><p>{h["end_text"]}</p><a class="btn gold" href="#beta">{gold_face(p, h["end_cta"])}</a><p class="other">{h["other"]}</p></section>
 </main>"""
-    body += "<script>\n" + PAGE_JS + "</script>"
+    body += "<script>\n" + PAGE_JS + IDLE_JS + LIVE_JS + "</script>"
     page(lang, "index.html", h["title"], body, h["lead"], idle=True)
 
 
