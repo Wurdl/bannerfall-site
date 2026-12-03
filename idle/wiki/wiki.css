@@ -1,0 +1,90 @@
+/* Wiki von Bannerfall Idle (idle/wiki/, de/idle/wiki/). Erzeugt von tools/wiki/build_wiki.py im Idle-Projekt, nicht von Hand ändern. */
+.wiki [hidden] { display: none !important; }
+.wiki { padding-bottom: 48px; }
+.wbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 4px 0 22px; }
+.crumbs { font-size: 15px; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+.wsearch { position: relative; flex: 0 1 340px; margin: 0; }
+.wsearch input { width: 100%; font: inherit; font-size: 16px; padding: 9px 14px; border-radius: 12px; border: 2px solid var(--ink); background: rgba(255, 255, 255, 0.95); color: var(--ink); }
+.wsearch.big { flex-basis: 100%; max-width: 580px; margin: 22px 0 8px; }
+.wsearch.big input { font-size: 20px; padding: 14px 18px; border-width: 3px; box-shadow: 0 5px 0 var(--ink); }
+.wresults { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 8px); background: #0f2466; border: 1px solid var(--line); border-radius: 14px; padding: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); max-height: 70vh; overflow: auto; }
+.wresults a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; color: #fff; text-decoration: none; }
+.wresults a:hover, .wresults a:focus { background: rgba(255, 255, 255, 0.1); }
+.wresults img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+.wresults small { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: 13px; text-align: right; }
+.wresults .none { margin: 6px 10px; color: var(--muted); }
+.wiki h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 0 0 8px; text-shadow: 0 3px 0 var(--ink); }
+.wiki h2 { font-size: 28px; margin: 36px 0 12px; }
+.wiki h3 { font-size: 21px; margin: 22px 0 8px; color: var(--gold); }
+.wiki .lead { font-size: 19px; color: var(--muted); max-width: 46em; }
+.wiki p { max-width: 46em; }
+.whead { display: flex; gap: 18px; align-items: center; margin-bottom: 8px; }
+.whead .big { width: 96px; height: 96px; object-fit: contain; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px; flex: none; }
+.whead .big.u { border-color: #b77cff; background: rgba(150, 80, 230, 0.22); }
+.whead .big.mon { width: auto; height: 150px; max-width: 170px; background: none; border: 0; padding: 0; }
+.whead .sub { color: var(--muted); margin: 0; }
+.badge { display: inline-block; padding: 1px 10px; border-radius: 999px; border: 2px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; vertical-align: middle; text-shadow: none; }
+.badge.u { border-color: #c58cff; color: #dcb8ff; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.card { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; color: #fff; text-decoration: none; }
+.card:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.card img { width: 48px; height: 48px; object-fit: contain; flex: none; }
+.card b { display: block; line-height: 1.2; }
+.card small { display: block; color: var(--muted); font-size: 14px; line-height: 1.3; }
+.card .badge { font-size: 11px; padding: 0 7px; margin-top: 4px; }
+.cards.big { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 960px) { .cards.big { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .cards.big { grid-template-columns: 1fr; } }
+.cards.big .card { padding: 18px; align-items: flex-start; }
+.cards.big .card img { width: 64px; height: 64px; }
+.cards.big .card b { font-size: 23px; color: var(--gold); margin-bottom: 4px; }
+.cards.mon .card img { width: 64px; height: 64px; }
+.tw { overflow-x: auto; margin: 8px 0 14px; border-radius: 14px; border: 1px solid var(--line); }
+.wiki table { width: 100%; border-collapse: collapse; font-size: 16px; background: rgba(255, 255, 255, 0.04); }
+.wiki th, .wiki td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.wiki th { color: var(--gold); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; background: rgba(7, 26, 77, 0.55); }
+.wiki td.n, .wiki th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wiki tr:target { background: rgba(255, 211, 77, 0.18); }
+.wiki tr:last-child td { border-bottom: 0; }
+.wiki td .il + .il, .wiki td .il + br { margin-left: 0; }
+.wiki td.list { line-height: 1.9; }
+.il { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; white-space: nowrap; }
+a.il { color: #fff; text-decoration: none; }
+a.il:hover { color: var(--gold); }
+.il img { width: 28px; height: 28px; object-fit: contain; }
+a.il.u { color: #dcb8ff; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 16px 0; max-width: 46em; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.wl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 14px; }
+.wl li a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; color: #fff; text-decoration: none; }
+.wl li a:hover { background: rgba(255, 255, 255, 0.08); }
+.wl li.u a { color: #dcb8ff; }
+.wl img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.wl small { display: block; color: var(--muted); font-size: 13px; line-height: 1.2; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chips button { font: inherit; font-size: 15px; font-weight: 600; padding: 5px 14px; border-radius: 999px; border: 2px solid var(--line); background: transparent; color: #fff; cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--ink); }
+.filterrow { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; color: var(--muted); }
+.filterrow input { font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--ink); }
+.seq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.seq a { display: flex; flex-direction: column; align-items: center; width: 96px; text-align: center; font-size: 14px; color: #fff; text-decoration: none; line-height: 1.2; }
+.seq a:hover { color: var(--gold); }
+.seq img { width: 64px; height: 64px; object-fit: contain; }
+.seq .sep { color: var(--muted); font-size: 22px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 20px; margin: 18px 0; }
+.box h2 { margin-top: 6px; }
+.note { color: var(--muted); font-size: 15px; }
+.srcs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; max-width: 46em; }
+.srcs li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; line-height: 1.9; }
+.srcs li > b { color: var(--gold); font-weight: 600; margin-right: 8px; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; margin: 6px 0 4px; }
+@media (max-width: 700px) {
+  .wsearch { flex-basis: 100%; }
+  .whead .big { width: 72px; height: 72px; }
+  .whead .big.mon { height: 110px; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 8px; }
+  .wiki th, .wiki td { padding: 6px 8px; font-size: 15px; }
+}

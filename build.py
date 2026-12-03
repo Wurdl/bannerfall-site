@@ -778,10 +778,11 @@ IDLE_TESTFLIGHT_URL = "https://testflight.apple.com/join/ukbr8v5b"
 IDLE_ANDROID_OPEN = True
 IDLE_ANDROID_OPTIN_URL = "https://play.google.com/apps/testing/de.jakobehmann.bannerfallidle"
 IDLE_ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=de.jakobehmann.bannerfallidle"
-# Navigation der Idle-Seiten (Pfade wie von der Wurzel bzw. /de/ aus; page() setzt „../“ davor).
+# Navigation der Idle-Seiten (Pfade wie von der Wurzel bzw. /de/ aus; page() setzt „../“ davor). Die Wiki (idle/wiki/)
+# erzeugt /Users/jakob/idle/tools/wiki/build_wiki.py aus den Spieldaten; sie liest IDLE_NAV und die CSS-Kennungen von hier.
 IDLE_NAV = {
-    "en": [("idle/", "Home"), ("index.html", "Bannerfall: Tiny Battle"), ("idle/presskit.html", "Press kit"), ("idle-privacy.html", "Privacy"), ("imprint.html", "Imprint")],
-    "de": [("idle/", "Start"), ("index.html", "Bannerfall: Tiny Battle"), ("idle/presskit.html", "Presse"), ("idle-datenschutz.html", "Datenschutz"), ("impressum.html", "Impressum")],
+    "en": [("idle/", "Home"), ("idle/wiki/", "Wiki"), ("index.html", "Bannerfall: Tiny Battle"), ("idle/presskit.html", "Press kit"), ("idle-privacy.html", "Privacy"), ("imprint.html", "Imprint")],
+    "de": [("idle/", "Start"), ("idle/wiki/", "Wiki"), ("index.html", "Bannerfall: Tiny Battle"), ("idle/presskit.html", "Presse"), ("idle-datenschutz.html", "Datenschutz"), ("impressum.html", "Impressum")],
 }
 # Bilder: img/idle/<lang>/<name>.jpg, aus den Spielbildern des Idle-Projekts
 # (STORE=1 SHOT_WIDTH=720 SHOT_DIR=… WINDOW=1 sh tools/tests/run.sh shots, Englisch mit BI_LANG=en).
