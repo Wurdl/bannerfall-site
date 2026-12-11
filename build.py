@@ -24,7 +24,7 @@ CSS_VERSION = hashlib.sha1(open(os.path.join(ROOT, "style.css"), "rb").read()).h
 # Eigene Stile nur für Bannerfall Idle (idle.css), damit die Seiten von Bannerfall: Tiny Battle gleich bleiben.
 IDLE_CSS_VERSION = hashlib.sha1(open(os.path.join(ROOT, "idle.css"), "rb").read()).hexdigest()[:8]
 UPDATED = {"en": "November 8, 2026", "de": "8. November 2026"}
-UPDATED_IDLE = {"en": "December 1, 2026", "de": "1. Dezember 2026"}
+UPDATED_IDLE = {"en": "December 11, 2026", "de": "11. Dezember 2026"}
 
 T = {
     "en": {
@@ -688,9 +688,11 @@ def privacy(lang):
 
 def privacy_idle(lang):
     """Datenschutzerklärung für das zweite Spiel „Bannerfall Idle“ (eigenes Firebase-Projekt bannerfall-idle, Frankfurt).
-    Stand 7.11.2026: Cloud-Speicher, Spielername, Ranglisten, Wochen-Wettbewerb, Gilden, Freunde, Markthalle, Weltboss
-    (alles Firestore), freiwillige Belohnungs-Videos (AdMob mit UMP-Einwilligung, kein ATT), Einmalkauf „Unterstützer“.
-    Statistik nur lokal auf dem Gerät (nicht übertragen). Kommt etwas dazu, hier ergänzen."""
+    Stand 11.12.2026: Cloud-Speicher, Spielername, Ranglisten, Wochen-Wettbewerb, Gilden, Freunde, Markthalle mit
+    Kaufgesuchen, Arena, Gruppendungeons mit Gruppensuche, Chat (Gilde und gegenseitige Freunde, Meldungen, Sperren),
+    Postfach mit Geschenk-Post, Mitsprache, Push-Nachrichten (APNs/FCM), Spielerprüfung gegen Schummeln (alles Firestore
+    bzw. Cloud Functions), freiwillige Belohnungs-Videos (AdMob mit UMP-Einwilligung, kein ATT), Einmalkauf „Unterstützer“.
+    Statistik nur lokal auf dem Gerät (nicht übertragen). Der Weltboss ist seit 14.11.2026 weg. Kommt etwas dazu, hier ergänzen."""
     if lang == "en":
         rows = [
             ("Random anonymous player ID and sign-in token (created by Firebase Authentication)", "Assigning your save game and online entries, protection against access by others", "Art. 6(1)(b) GDPR (providing the game)"),
@@ -699,8 +701,12 @@ def privacy_idle(lang):
             ("Player name you choose, player number (shown as “Player ID” in the game, derived from the anonymous player ID), experience per skill, defeated enemies, quest points, current activity, guild", "Public rankings, weekly contest, finding and adding friends", "Art. 6(1)(b) GDPR"),
             ("Guild data: guild name, members and their roles, invitations and join requests, contributions to weekly goal, guild boss and raid, guild news (e.g. level 99 reached) and congratulations", "Playing together in a guild", "Art. 6(1)(b) GDPR"),
             ("Hourly summary for this website: the 10 players with the highest total level (player name, guild name, total level), the 5 best guilds of the week (guild name, points), the latest guild news (player name, e.g. “level 99 in Fishing”), and counts without names (how many players are active, what is being trained, experience per skill this week)", "Showing on bannerfall-tinybattle.com/idle what is happening in the game", "Art. 6(1)(f) GDPR (legitimate interest in presenting the game)"),
-            ("Cheers between friends (who, day), points in the weekend world boss", "Social features of the game", "Art. 6(1)(b) GDPR"),
-            ("Market hall: your offers (item, quantity, price, your player name) and sales", "Trading items with other players", "Art. 6(1)(b) GDPR"),
+            ("Cheers between friends (who, day), your votes in polls (“Have your say”), messages and gifts from us in your mailbox", "Social features of the game", "Art. 6(1)(b) GDPR"),
+            ("Market hall: your sell and buy orders (item, quantity, price, your player name), sales and purchases, and a market log per day (gold earned and spent, items bought) for 30 days", "Trading items with other players", "Art. 6(1)(b) GDPR"),
+            ("Arena and group dungeons: a copy of your levels and gear for others to fight against, your arena rating, your group sign-ups (player name, role, combat level, dungeon) and the course of the group run", "Fights against and together with other players", "Art. 6(1)(b) GDPR"),
+            ("Chat in your guild and with friends who added each other: messages (text, player name, time), your list of blocked players, unread markers; reports of messages (who reported which message) and chat blocks", "Chatting with your guild and friends, protection against abuse", "Art. 6(1)(b) GDPR; reports and blocks Art. 6(1)(f) GDPR (legitimate interest in a safe chat)"),
+            ("Push token of your device, platform, language and time zone, and which kinds of notifications you turned off (only if you allow notifications)", "Notifications, e.g. when something sold, a friend wrote to you or the guild boss is coming up", "Art. 6(1)(a) GDPR (consent via your device's notification permission)"),
+            ("Automatic check of your save game and market activity for progress that isn't possible by playing (experience, gold and items over time, trades between accounts); suspected cases and blocks", "Fair rankings and a fair market, protection against cheating", "Art. 6(1)(f) GDPR (legitimate interest in fair play)"),
             ("Advertising data processed by Google AdMob (see section 4)", "Showing optional reward videos", "Art. 6(1)(a) GDPR (consent) for personalized ads; otherwise Art. 6(1)(f) GDPR"),
         ]
         table = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
@@ -711,15 +717,15 @@ def privacy_idle(lang):
 <p>{ADDRESS}<br>Email: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <h2>2. Data processed by the game</h2>
 <div class="table-scroll"><table><tr><th>Data</th><th>Purpose</th><th>Legal basis</th></tr>{table}</table></div>
-<p>The game does <strong>not</strong> collect your real name, email address, phone number, contacts or location. There is no chat. <strong>Visible to other players</strong> are your player name, your player number, your rankings and experience, your current activity (for friends), your guild and its news, and your market offers. The top of the rankings, the best guilds and guild news can also appear on this website. Please don't use your real name as player name or guild name. The game contains <strong>no analytics or tracking</strong>: a few game events (e.g. video watched, purchase) are only counted on your device and are not transmitted. On iOS the game does not ask for permission to track you across apps (App Tracking Transparency); the advertising identifier (IDFA) is therefore not available to the game or to AdMob. On Android, AdMob may use the Android advertising ID (see section 4); you can reset or delete it at any time in your device settings. On iOS the player ID and sign-in token are additionally stored in your device's keychain, so your save game can be restored after reinstalling the app; this data stays on your device.</p>
+<p>The game does <strong>not</strong> collect your real name, email address, phone number, contacts or location. The chat only works within your guild and between friends who added each other; there is no open chat with strangers. Links and long numbers can't be sent, and please don't share personal details in the chat. You can report and block messages and turn the chat off in the settings. Reported messages are read by us to protect other players, and we can block someone from the chat. <strong>Visible to other players</strong> are your player name, your player number, your rankings and experience, your current activity (for friends), your guild and its news, your market orders, your levels and gear (in the arena and in group dungeons), and your chat messages (to your guild or the friend you write to). The top of the rankings, the best guilds and guild news can also appear on this website. Please don't use your real name as player name or guild name. The game contains <strong>no analytics or tracking</strong>: a few game events (e.g. video watched, purchase) are only counted on your device and are not transmitted. On iOS the game does not ask for permission to track you across apps (App Tracking Transparency); the advertising identifier (IDFA) is therefore not available to the game or to AdMob. On Android, AdMob may use the Android advertising ID (see section 4); you can reset or delete it at any time in your device settings. On iOS the player ID and sign-in token are additionally stored in your device's keychain, so your save game can be restored after reinstalling the app; this data stays on your device.</p>
 <h2>3. Google Firebase</h2>
-<p>Save games, link codes, rankings, guild, friend and market data are stored with Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) in the data center <strong>Frankfurt am Main (europe-west3)</strong>. Google acts as processor. A transfer to third countries cannot be completely ruled out for Google services; Google relies on the EU-US Data Privacy Framework and standard contractual clauses.</p>
+<p>Save games, link codes, rankings, guild, friend, chat, group and market data are stored with Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) in the data center <strong>Frankfurt am Main (europe-west3)</strong>; some server functions (e.g. arena and guild boss fights) run in Belgium (europe-west1). Push notifications are delivered by Apple Push Notification service (Apple Distribution International Ltd., Ireland) on iOS and Firebase Cloud Messaging (Google) on Android; they receive the push token and the text of the notification. Google acts as processor. A transfer to third countries cannot be completely ruled out for Google services; Google relies on the EU-US Data Privacy Framework and standard contractual clauses.</p>
 <h2>4. Advertising (Google AdMob)</h2>
 <p>The game offers optional reward videos (e.g. to make a garden bed ripe right away). Nobody has to watch them, and everything in the game can also be reached without videos. The videos are provided by Google AdMob (Google Ireland Limited). When an ad is requested or shown, Google processes data such as your IP address, device and app information, the app-specific vendor identifier (iOS) or the Android advertising ID (Android) and your interactions with the ad, to deliver ads, measure them and prevent fraud. In the EU/EEA, the UK and Switzerland the game asks for your <strong>consent</strong> before personalized ads are shown (consent dialog by Google). Without consent, only non-personalized ads are shown. You can change your choice at any time under Settings → “Privacy settings (ads)” in the game. With the “Supporter” purchase no ad videos are shown. More: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a>.</p>
 <h2>5. In-app purchases</h2>
 <p>Purchases are processed exclusively by Apple (App Store) or Google (Google Play). We do not receive your payment details; we only receive confirmation of which product was bought, to credit it in the game.</p>
 <h2>6. Retention</h2>
-<p>Your save game and the online data linked to your player ID (rankings, guild, friend and market entries) are stored as long as the player ID is used and deleted no later than 24 months after the last use. Of the daily backup copies only the last 10 are kept. Link codes expire after 15 minutes and are deleted when used. Market offers expire after 3 days.</p>
+<p>Your save game and the online data linked to your player ID (rankings, guild, friend and market entries) are stored as long as the player ID is used and deleted no later than 24 months after the last use. Of the daily backup copies only the last 10 are kept. Link codes expire after 15 minutes and are deleted when used. Market offers expire after 3 days, the market log after 30 days, group sign-ups after 7 days. Chat messages can be deleted by their sender (and in a guild by its leaders and officers); otherwise they are kept like the other online data. Reports, suspected cases and blocks are kept as long as needed to protect the chat and fair play, and no longer than the rest of your data. The push token is deleted when you turn notifications off.</p>
 <h2>7. Your rights</h2>
 <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and to withdraw your consent at any time with effect for the future. To delete your data, send an email to <a href="mailto:{CONTACT}">{CONTACT}</a>. So we can find your data, please include your player number (“Player ID” on the “Competition” page, e.g. #K7Q2-9F4M) or a code from Settings → “Link device” (you don't need to redeem it). You also have the right to lodge a complaint with a supervisory authority, in Austria the Datenschutzbehörde (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
 <h2>8. Children</h2>
@@ -738,8 +744,12 @@ def privacy_idle(lang):
             ("Selbst gewählter Spielername, Spieler-Nr. (aus der Spieler-Kennung abgeleitet), Erfahrung je Fertigkeit, besiegte Gegner, Abenteuer-Punkte, aktuelle Tätigkeit, Gilde", "Öffentliche Ranglisten, Wochen-Wettbewerb, Freunde finden und hinzufügen", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Gilden-Daten: Gildenname, Mitglieder und ihre Rollen, Einladungen und Beitrittsanfragen, Beiträge zu Wochenziel, Gildenboss und Raid, Gilden-Meldungen (z. B. Stufe 99 erreicht) und Glückwünsche", "Gemeinsames Spielen in einer Gilde", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Stündliche Zusammenfassung für diese Website: die 10 Spieler mit der höchsten Gesamtstufe (Spielername, Gildenname, Gesamtstufe), die 5 besten Gilden der Woche (Gildenname, Punkte), die neuesten Gilden-Meldungen (Spielername, z. B. „Stufe 99 in Fischen“) sowie Zahlen ohne Namen (wie viele Spieler aktiv sind, was trainiert wird, Erfahrung je Fertigkeit in dieser Woche)", "Auf bannerfall-tinybattle.com/idle zeigen, was im Spiel los ist", "Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, das Spiel vorzustellen)"),
-            ("Anfeuern unter Freunden (wer, an welchem Tag), Punkte beim Weltboss am Wochenende", "Gemeinsame Funktionen des Spiels", "Art. 6 Abs. 1 lit. b DSGVO"),
-            ("Markthalle: deine Angebote (Gegenstand, Menge, Preis, dein Spielername) und Verkäufe", "Handel mit anderen Spielern", "Art. 6 Abs. 1 lit. b DSGVO"),
+            ("Anfeuern unter Freunden (wer, an welchem Tag), deine Stimmen bei Abstimmungen („Mitsprache“), Nachrichten und Geschenke von uns in deinem Postfach", "Gemeinsame Funktionen des Spiels", "Art. 6 Abs. 1 lit. b DSGVO"),
+            ("Markthalle: deine Angebote und Kaufgesuche (Gegenstand, Menge, Preis, dein Spielername), Verkäufe und Käufe sowie ein Markt-Tagebuch je Tag (eingenommenes und ausgegebenes Gold, gekaufte Waren) für 30 Tage", "Handel mit anderen Spielern", "Art. 6 Abs. 1 lit. b DSGVO"),
+            ("Arena und Gruppendungeons: eine Kopie deiner Stufen und Ausrüstung, gegen die andere kämpfen, deine Arena-Wertung, deine Anmeldungen zu Gruppen (Spielername, Rolle, Kampfstufe, Dungeon) und der Verlauf des Gruppenlaufs", "Kämpfe gegen und mit anderen Spielern", "Art. 6 Abs. 1 lit. b DSGVO"),
+            ("Chat in deiner Gilde und mit Freunden, die sich gegenseitig eingetragen haben: Nachrichten (Text, Spielername, Zeit), deine Liste blockierter Spieler, Hinweise auf Ungelesenes; Meldungen von Nachrichten (wer welche Nachricht gemeldet hat) und Chat-Sperren", "Schreiben mit Gilde und Freunden, Schutz vor Missbrauch", "Art. 6 Abs. 1 lit. b DSGVO; Meldungen und Sperren Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren Chat)"),
+            ("Push-Kennung deines Geräts, Plattform, Sprache und Zeitzone sowie die Arten von Mitteilungen, die du ausgeschaltet hast (nur wenn du Mitteilungen erlaubst)", "Mitteilungen, z. B. wenn etwas verkauft ist, ein Freund dir schreibt oder der Gildenboss ansteht", "Art. 6 Abs. 1 lit. a DSGVO (Einwilligung über die Mitteilungs-Erlaubnis deines Geräts)"),
+            ("Automatische Prüfung deines Spielstands und deiner Markthallen-Geschäfte auf Fortschritt, der durch Spielen nicht möglich ist (Erfahrung, Gold und Gegenstände im Lauf der Zeit, Handel zwischen Konten); Verdachtsfälle und Sperren", "Faire Ranglisten und ein fairer Markt, Schutz vor Schummeln", "Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an fairem Spiel)"),
             ("Werbedaten, verarbeitet von Google AdMob (siehe Abschnitt 4)", "Anzeige freiwilliger Belohnungs-Videos", "Art. 6 Abs. 1 lit. a DSGVO (Einwilligung) für personalisierte Werbung, sonst Art. 6 Abs. 1 lit. f DSGVO"),
         ]
         table = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
@@ -750,15 +760,15 @@ def privacy_idle(lang):
 <p>{ADDRESS.replace(" / Austria", "")}<br>E-Mail: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <h2>2. Welche Daten das Spiel verarbeitet</h2>
 <div class="table-scroll"><table><tr><th>Daten</th><th>Zweck</th><th>Rechtsgrundlage</th></tr>{table}</table></div>
-<p>Das Spiel erhebt <strong>keine</strong> echten Namen, E-Mail-Adressen, Telefonnummern, Kontakte oder Standortdaten. Es gibt keinen Chat. <strong>Für andere Spieler sichtbar</strong> sind dein Spielername, deine Spieler-Nr., deine Ranglisten-Plätze und Erfahrung, deine aktuelle Tätigkeit (für Freunde), deine Gilde und ihre Meldungen sowie deine Angebote in der Markthalle. Die Spitze der Rangliste, die besten Gilden und Gilden-Meldungen können auch auf dieser Website erscheinen. Bitte verwende keinen echten Namen als Spieler- oder Gildennamen. Das Spiel enthält <strong>keine Statistik oder Nachverfolgung</strong>: Einige Spielereignisse (z. B. Video angesehen, Kauf) werden nur auf deinem Gerät gezählt und nicht übertragen. Unter iOS fragt das Spiel nicht nach der Erlaubnis, dich app-übergreifend zu verfolgen (App Tracking Transparency); die Werbe-ID (IDFA) steht dem Spiel und AdMob daher nicht zur Verfügung. Unter Android kann AdMob die Android-Werbe-ID verwenden (siehe Abschnitt 4); du kannst sie jederzeit in den Geräteeinstellungen zurücksetzen oder löschen. Unter iOS liegen Spieler-Kennung und Anmelde-Token zusätzlich im Schlüsselbund deines Geräts, damit der Spielstand nach dem Neuinstallieren zurückkommt; diese Daten bleiben auf deinem Gerät.</p>
+<p>Das Spiel erhebt <strong>keine</strong> echten Namen, E-Mail-Adressen, Telefonnummern, Kontakte oder Standortdaten. Der Chat funktioniert nur in deiner Gilde und zwischen Freunden, die sich gegenseitig eingetragen haben; einen offenen Chat mit Fremden gibt es nicht. Links und lange Zahlen lassen sich nicht senden, und bitte gib im Chat keine persönlichen Daten weiter. Du kannst Nachrichten melden und blockieren und den Chat in den Einstellungen ausschalten. Gemeldete Nachrichten lesen wir, um andere Spieler zu schützen, und wir können jemanden für den Chat sperren. <strong>Für andere Spieler sichtbar</strong> sind dein Spielername, deine Spieler-Nr., deine Ranglisten-Plätze und Erfahrung, deine aktuelle Tätigkeit (für Freunde), deine Gilde und ihre Meldungen, deine Angebote und Kaufgesuche in der Markthalle, deine Stufen und Ausrüstung (in der Arena und in Gruppendungeons) sowie deine Chat-Nachrichten (an deine Gilde bzw. den Freund, dem du schreibst). Die Spitze der Rangliste, die besten Gilden und Gilden-Meldungen können auch auf dieser Website erscheinen. Bitte verwende keinen echten Namen als Spieler- oder Gildennamen. Das Spiel enthält <strong>keine Statistik oder Nachverfolgung</strong>: Einige Spielereignisse (z. B. Video angesehen, Kauf) werden nur auf deinem Gerät gezählt und nicht übertragen. Unter iOS fragt das Spiel nicht nach der Erlaubnis, dich app-übergreifend zu verfolgen (App Tracking Transparency); die Werbe-ID (IDFA) steht dem Spiel und AdMob daher nicht zur Verfügung. Unter Android kann AdMob die Android-Werbe-ID verwenden (siehe Abschnitt 4); du kannst sie jederzeit in den Geräteeinstellungen zurücksetzen oder löschen. Unter iOS liegen Spieler-Kennung und Anmelde-Token zusätzlich im Schlüsselbund deines Geräts, damit der Spielstand nach dem Neuinstallieren zurückkommt; diese Daten bleiben auf deinem Gerät.</p>
 <h2>3. Google Firebase</h2>
-<p>Spielstände, Verbindungscodes, Ranglisten-, Gilden-, Freundes- und Markthallen-Daten werden bei Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) im Rechenzentrum <strong>Frankfurt am Main (europe-west3)</strong> gespeichert. Google ist Auftragsverarbeiter. Eine Übermittlung in Drittländer kann bei Google-Diensten nicht vollständig ausgeschlossen werden; Google stützt sich dafür auf das EU-US Data Privacy Framework und Standardvertragsklauseln.</p>
+<p>Spielstände, Verbindungscodes, Ranglisten-, Gilden-, Freundes-, Chat-, Gruppen- und Markthallen-Daten werden bei Google Firebase (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) im Rechenzentrum <strong>Frankfurt am Main (europe-west3)</strong> gespeichert; einige Server-Funktionen (z. B. Arena- und Gildenboss-Kämpfe) laufen in Belgien (europe-west1). Mitteilungen werden unter iOS über den Apple Push Notification Service (Apple Distribution International Ltd., Irland) und unter Android über Firebase Cloud Messaging (Google) zugestellt; diese erhalten die Push-Kennung und den Text der Mitteilung. Google ist Auftragsverarbeiter. Eine Übermittlung in Drittländer kann bei Google-Diensten nicht vollständig ausgeschlossen werden; Google stützt sich dafür auf das EU-US Data Privacy Framework und Standardvertragsklauseln.</p>
 <h2>4. Werbung (Google AdMob)</h2>
 <p>Das Spiel bietet freiwillige Belohnungs-Videos an (z. B. um ein Beet sofort reif zu machen). Niemand muss sie ansehen, alles im Spiel ist auch ohne Videos erreichbar. Die Videos stammen von Google AdMob (Google Ireland Limited). Beim Anfordern und Anzeigen einer Anzeige verarbeitet Google Daten wie IP-Adresse, Geräte- und App-Informationen, die app-spezifische Hersteller-Kennung (iOS) bzw. die Android-Werbe-ID (Android) und deine Interaktionen mit der Anzeige, um Anzeigen auszuliefern, zu messen und Betrug zu verhindern. In der EU/im EWR, im Vereinigten Königreich und in der Schweiz fragt das Spiel vor personalisierter Werbung nach deiner <strong>Einwilligung</strong> (Einwilligungsdialog von Google). Ohne Einwilligung werden nur nicht personalisierte Anzeigen gezeigt. Deine Auswahl kannst du jederzeit im Spiel unter Einstellungen → „Datenschutz-Einstellungen (Werbung)“ ändern. Mit dem Kauf „Unterstützer“ werden keine Werbevideos mehr angezeigt. Mehr dazu: <a href="https://policies.google.com/technologies/partner-sites?hl=de">Wie Google Daten aus Apps verwendet</a>.</p>
 <h2>5. Käufe im Spiel</h2>
 <p>Käufe werden ausschließlich von Apple (App Store) bzw. Google (Google Play) abgewickelt. Wir erhalten keine Zahlungsdaten, sondern nur die Bestätigung, welches Produkt gekauft wurde, um es im Spiel gutzuschreiben.</p>
 <h2>6. Speicherdauer</h2>
-<p>Der Spielstand und die Online-Daten zu deiner Spieler-Kennung (Ranglisten-, Gilden-, Freundes- und Markthallen-Einträge) werden gespeichert, solange die Spieler-Kennung genutzt wird, und spätestens 24 Monate nach der letzten Nutzung gelöscht. Von den täglichen Sicherungskopien bleiben nur die letzten 10. Verbindungscodes verfallen nach 15 Minuten und werden beim Einlösen gelöscht. Angebote in der Markthalle laufen nach 3 Tagen ab.</p>
+<p>Der Spielstand und die Online-Daten zu deiner Spieler-Kennung (Ranglisten-, Gilden-, Freundes- und Markthallen-Einträge) werden gespeichert, solange die Spieler-Kennung genutzt wird, und spätestens 24 Monate nach der letzten Nutzung gelöscht. Von den täglichen Sicherungskopien bleiben nur die letzten 10. Verbindungscodes verfallen nach 15 Minuten und werden beim Einlösen gelöscht. Angebote in der Markthalle laufen nach 3 Tagen ab, das Markt-Tagebuch nach 30 Tagen, Anmeldungen zu Gruppen nach 7 Tagen. Chat-Nachrichten kann der Absender löschen (in einer Gilde auch Anführer und Offiziere); sonst bleiben sie wie die übrigen Online-Daten gespeichert. Meldungen, Verdachtsfälle und Sperren bewahren wir auf, solange es für den Schutz des Chats und fairen Spiels nötig ist, und nicht länger als deine übrigen Daten. Die Push-Kennung wird gelöscht, wenn du Mitteilungen ausschaltest.</p>
 <h2>7. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, eine Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen. Für eine Löschung genügt eine E-Mail an <a href="mailto:{CONTACT}">{CONTACT}</a>. Damit wir deine Daten finden, schick bitte deine Spieler-Nr. mit (steht auf der Seite „Wettbewerb“, z. B. #K7Q2-9F4M) oder einen Code aus Einstellungen → „Gerät verbinden“ (du musst ihn nicht einlösen). Außerdem kannst du dich bei einer Aufsichtsbehörde beschweren, in Österreich bei der Datenschutzbehörde (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
 <h2>8. Kinder</h2>
@@ -812,35 +822,37 @@ IDLE = {
             ("Become a tester", "optin", "Tap “Become a tester” on the page that opens."),
             ("Install from Google Play", "store", "Please stay in the test for at least 14 days. Google wants that before I'm allowed to release the game."),
         ],
-        "facts": [("24", "skills to level 99"), ("45", "monsters and bosses"), ("432", "items to collect"), ("31", "rare pets")],
+        "facts": [("25", "skills to level 99"), ("49", "monsters and bosses"), ("571", "items to collect"), ("35", "rare pets")],
         "how_title": "How it works",
         "how": [
             ("Pick an activity", "Woodcutting, fishing, smithing or a fight. One tap and your hero starts."),
             ("Put your phone away", "Your hero keeps going while the game is closed: up to 8 hours, 12 with Supporter."),
             ("Come back", "You see what your hero got done, collect it and pick the next thing."),
         ],
-        # Neu im Betatest (nur in Testversionen, im Store-Build noch nicht): Skillbosse, Kämpfe auf der Karte. Die Geschichte ist seit 30.11.2026 zurückgezogen.
+        # Neu im Betatest (Stand 11.12.2026): Gruppendungeons, Skillbosse (vier, seit 9.12. auch im Store-Build), Kämpfe auf
+        # der Karte (nur in Testversionen). Die Geschichte ist seit 30.11.2026 zurückgezogen, der Goldwurm (Diebstahl) nur Entwurf.
         "new_title": "New in the beta",
-        "new_lead": "These parts are still being built. You can already play them in the beta, and I keep changing them based on what testers tell me.",
+        "new_lead": "These parts are new. You can already play them in the beta, and I keep changing them based on what testers tell me.",
         "new_badge": "In the beta",
         "new": [
-            ("skillboss", "Bosses you can't beat with a sword", "Fishing, Woodcutting, Mining, Farming and Thieving each have their own boss, and every fight plays differently. You lure Mudbeard out of the pond and reel him in, fell Gnarlroot notch by notch, hit the Crystal Golem inside the golden ring and pull the Tuber King out of his field with help from the village. From level 40 you find their tracks and challenge them in Bronze, Silver and Gold."),
+            ("group", "Group dungeons: tank, healer, damage", "Four heroes, one dungeon: a tank holds the enemy, a healer keeps everyone alive and two damage dealers bring it down. Your off-hand picks your role: a shield, a healing book, or a dagger, quiver or orb. Start a group or join an open one. You need at least two real players, mercenaries fill the free spots, and the group keeps fighting while you're offline. Six dungeons and, at combat level 85, the raid Ash Throne with three bosses in a row."),
+            ("skillboss", "Bosses you can't beat with a sword", "Fishing, Woodcutting, Mining and Farming each have their own boss, and every fight plays differently. You lure Mudbeard out of the pond and reel him in, fell Gnarlroot notch by notch, hit the Crystal Golem inside the golden ring and pull the Tuber King out of his field with help from the village. From level 40 you find their tracks and challenge them in Bronze, Silver and Gold."),
             ("raid", "Boss fights you steer yourself", "In the guild boss fights you run across the map with your thumb, dodge the red circles and switch between melee, ranged and magic. There are eight bosses, and your guildmates fight along even when they're offline."),
         ],
         "features_title": "What's in the game",
         "features": [
             ("offline", "Keeps playing while you're away", "Pick an activity and close the game. When you come back, a screen shows what your hero did: logs, XP, new levels and once in a while a pet."),
-            ("drawer2", "24 skills to level 99", "Woodcutting, Mining, Fishing, Hunting, Thieving, Agility and Farming bring in resources. Smithing, Cooking, Woodworking, Runecarving, Crafting and Alchemy turn them into gear, food, arrows, runes and potions, and Enchanting makes your gear stronger. Every tree, rock and recipe has its own mastery, so the one you work on longest gets fastest."),
+            ("drawer2", "25 skills to level 99", "Woodcutting, Mining, Fishing, Hunting, Thieving, Agility and Farming bring in resources. Smithing, Cooking, Woodworking, Runecarving, Crafting and Alchemy turn them into gear, food, arrows, runes and potions, Enchanting makes your gear stronger, and Healing keeps your group alive. Every tree, rock and recipe has its own mastery, so the one you work on longest gets fastest."),
             ("smithing", "Forge your own gear", "Ore becomes bars, bars become swords, helmets and armor. There are nine metals from bronze up, and higher mastery saves you bars."),
-            ("slayer_combat", "Melee, ranged and magic", "Each style beats one of the others. Fight 45 monsters and bosses across twelve areas, charge special attacks and take on bounties. Pack food and potions and your hero keeps fighting offline."),
-            ("dungeon", "Dungeons and bosses", "Five dungeons with a boss and a chest at the end. Seven more bosses wait in the Boss Lair, and with the wrong combat style they can knock your hero out. Each of them can drop its own pet."),
+            ("slayer_combat", "Melee, ranged and magic", "Each style beats one of the others. Fight 49 monsters and bosses across twelve areas, charge special attacks and take on bounties. From Bounty Hunting 60, wanted posters lead into vaults of random rooms with the wanted target at the end. Pack food and potions and your hero keeps fighting offline."),
+            ("dungeon", "Dungeons and bosses", "Five dungeons with a boss and a chest at the end. Eleven more bosses wait in the Boss Lair, and with the wrong combat style they can knock your hero out. Each of them can drop its own pet."),
             ("expeditions", "Send out expeditions", "Send an expedition to an area you've already been to, for 1 to 8 hours. Pick a leader, for example one of your pets, and pack provisions. It runs next to everything else and comes back with gold, loot, chests and odd finds for your collection."),
             ("farming3", "Crops and animals", "Grow herbs and vegetables and keep animals: chickens at the start, later bees, cows, sheep and truffle pigs, and at level 80 a dragon nest. Harvest whenever you drop by."),
-            ("pet", "Find rare pets", "31 pets, each with its own bonus. They turn up while you chop, fish or fight, offline too. The woodpecker, for example, is a 1 in 252,000 find."),
+            ("pet", "Find rare pets", "35 pets, each with its own bonus. They turn up while you chop, fish or fight, offline too. The woodpecker, for example, is a 1 in 252,000 find."),
             ("construction2", "Build your stronghold", "Nine buildings, from the sawmill to the storehouse, with ten levels each. Every level gives a bonus that stays."),
-            ("quests", "Help the village", "48 errands from the people in the village, orders to fill, 44 achievements and a collection book with 432 items."),
-            ("guild_boss", "Guilds", "Found a guild or join one. Together you work toward a weekly goal, fill the treasury and upgrade the Guild Hall. On Sundays your guild takes on a guild boss. The server runs that fight, so nobody has to be online for it."),
-            ("market", "Trade in the Market Hall", "Put your goods up for other players at your own price. When something sells, the gold waits for you."),
+            ("quests", "Help the village", "59 errands from the people in the village, orders to fill, 42 achievements and a collection book with 571 items."),
+            ("guild_boss", "Guilds", "Found a guild or join one. Together you work toward a weekly goal, fill the treasury, upgrade the Guild Hall and talk in the guild chat. On Sundays your guild takes on a guild boss. The server runs that fight, so nobody has to be online for it."),
+            ("market", "Trade in the Market Hall", "Put your goods up for other players at your own price, or place a buy order for what you need. When two orders match, they trade right away, and the gold waits for you."),
             ("arena", "Weekly competition and arena", "Every week there's a new goal for everyone, with rewards and a leaderboard. In the arena you fight copies of other players and climb the leagues. New in the beta is the battleground: you run across the map yourself, aim and switch between your three gear sets."),
         ],
         "fair_title": "Fair to play",
@@ -856,7 +868,7 @@ IDLE = {
         "faq": [
             ("What is an idle game?", "A game that keeps going without you. You pick what your hero does, and they keep doing it while the app is closed. A minute between other things works, an hour on the couch too."),
             ("When does Bannerfall Idle come out?", "Right now it's in beta on iPhone (TestFlight) and Android (Google Play). I haven't set a release date yet. The first hour has to feel right before I do."),
-            ("What can I only play in the beta?", "The skill bosses, the boss fights on the map and the battleground are new and so far only in the beta. The story is out of the game for now while I rewrite it."),
+            ("What can I only play in the beta?", "Right now the whole game is in beta. The boss fights on the map and the battleground are only in test builds for now and may still change a lot. The story is out of the game for now while I rewrite it."),
             ("Is it related to Bannerfall: Tiny Battle?", "Same developer and the same look, but it's a separate game with its own progress. You don't need Bannerfall to play it."),
             ("Does the game cost anything?", "No. Bannerfall Idle is free and not pay-to-win. Your hero keeps going for 8 hours while the app is closed. The optional one-time “Supporter” purchase raises that to 12 hours and adds a few extras like more bank space and a 7-day history. Everything that makes your hero stronger comes from playing."),
             ("Do you use AI?", "Yes, I use AI tools to help with development. Bannerfall Idle is a solo project, and what goes into the game is my decision."),
@@ -894,7 +906,7 @@ IDLE = {
             ("Tester werden", "optin", "Auf der Seite, die sich öffnet, „Tester werden“ tippen."),
             ("Bei Google Play installieren", "store", "Bitte mindestens 14 Tage im Test bleiben. Das verlangt Google, bevor ich das Spiel veröffentlichen darf."),
         ],
-        "facts": [("24", "Fertigkeiten bis Stufe 99"), ("45", "Gegner und Bosse"), ("432", "Gegenstände zum Sammeln"), ("31", "seltene Begleittiere")],
+        "facts": [("25", "Fertigkeiten bis Stufe 99"), ("49", "Gegner und Bosse"), ("571", "Gegenstände zum Sammeln"), ("35", "seltene Begleittiere")],
         "how_title": "So funktioniert es",
         "how": [
             ("Tätigkeit wählen", "Holzfällen, Fischen, Schmieden oder ein Kampf. Ein Tipp, und dein Held legt los."),
@@ -902,26 +914,27 @@ IDLE = {
             ("Zurückkommen", "Du siehst, was dein Held geschafft hat, sammelst es ein und suchst dir das Nächste aus."),
         ],
         "new_title": "Neu im Betatest",
-        "new_lead": "Diese Teile entstehen gerade. Im Betatest kannst du sie schon spielen, und ich ändere sie noch, je nachdem, was die Tester sagen.",
+        "new_lead": "Diese Teile sind neu. Im Betatest kannst du sie schon spielen, und ich ändere sie noch, je nachdem, was die Tester sagen.",
         "new_badge": "Im Betatest",
         "new": [
-            ("skillboss", "Bosse, die du nicht mit dem Schwert besiegst", "Fischen, Holzfällen, Bergbau, Landwirtschaft und Diebstahl haben eigene Bosse, und jeder Kampf spielt sich anders. Schlammbart lockst du aus dem Weiher und holst ihn im Drill an Land, Knorrwurz fällst du Kerbe für Kerbe, beim Kristallgolem schlägst du im goldenen Ring zu, und den Knollenkönig ziehst du mit Leuten aus dem Dorf aus dem Acker. Ab Stufe 40 findest du ihre Spuren und forderst sie in Bronze, Silber und Gold heraus."),
+            ("group", "Gruppendungeons: Tank, Heiler, Angreifer", "Vier Helden, ein Dungeon: Ein Tank hält den Gegner, ein Heiler hält alle am Leben, und zwei Angreifer machen Schaden. Deine Zweithand bestimmt deine Rolle: ein Schild, ein Heilbuch oder ein Dolch, Köcher oder eine Zauberkugel. Gründe eine Gruppe oder tritt einer offenen bei. Ihr braucht mindestens zwei echte Spieler, freie Plätze füllen Söldner, und die Gruppe kämpft weiter, während du offline bist. Sechs Dungeons und ab Kampfstufe 85 der Schlachtzug Aschenthron mit drei Bossen hintereinander."),
+            ("skillboss", "Bosse, die du nicht mit dem Schwert besiegst", "Fischen, Holzfällen, Bergbau und Landwirtschaft haben eigene Bosse, und jeder Kampf spielt sich anders. Schlammbart lockst du aus dem Weiher und holst ihn im Drill an Land, Knorrwurz fällst du Kerbe für Kerbe, beim Kristallgolem schlägst du im goldenen Ring zu, und den Knollenkönig ziehst du mit Leuten aus dem Dorf aus dem Acker. Ab Stufe 40 findest du ihre Spuren und forderst sie in Bronze, Silber und Gold heraus."),
             ("raid", "Bosskämpfe, die du selbst steuerst", "Bei den Gildenbossen läufst du mit dem Daumen über die Karte, weichst den roten Kreisen aus und wechselst zwischen Nahkampf, Fernkampf und Magie. Es gibt acht Bosse, und deine Gildenmitglieder kämpfen mit, auch wenn sie offline sind."),
         ],
         "features_title": "Was im Spiel steckt",
         "features": [
             ("offline", "Spielt weiter, während du weg bist", "Wähl eine Tätigkeit und mach das Spiel zu. Wenn du zurückkommst, zeigt dir ein Fenster, was dein Held geschafft hat: Holz, Erfahrung, neue Stufen und ab und zu ein Begleittier."),
-            ("drawer2", "24 Fertigkeiten bis Stufe 99", "Holzfällen, Bergbau, Fischen, Jagd, Diebstahl, Gewandtheit und Landwirtschaft bringen Rohstoffe. Schmieden, Kochen, Holzarbeit, Runenfertigung, Handwerk und Alchemie machen daraus Ausrüstung, Essen, Pfeile, Runen und Tränke, und mit Verzaubern wird deine Ausrüstung stärker. Jeder Baum, jedes Erz und jedes Rezept hat eine eigene Meisterschaft, also wird das am schnellsten, woran du am längsten arbeitest."),
+            ("drawer2", "25 Fertigkeiten bis Stufe 99", "Holzfällen, Bergbau, Fischen, Jagd, Diebstahl, Gewandtheit und Landwirtschaft bringen Rohstoffe. Schmieden, Kochen, Holzarbeit, Runenfertigung, Handwerk und Alchemie machen daraus Ausrüstung, Essen, Pfeile, Runen und Tränke, mit Verzaubern wird deine Ausrüstung stärker, und mit Heilkunst hältst du deine Gruppe am Leben. Jeder Baum, jedes Erz und jedes Rezept hat eine eigene Meisterschaft, also wird das am schnellsten, woran du am längsten arbeitest."),
             ("smithing", "Schmiede deine Ausrüstung", "Aus Erz werden Barren, aus Barren Schwerter, Helme und Rüstungen. Es gibt neun Metalle ab Bronze, und mit höherer Meisterschaft sparst du Barren."),
-            ("slayer_combat", "Nahkampf, Fernkampf und Magie", "Jeder Stil schlägt einen der anderen. Kämpf gegen 45 Gegner und Bosse in zwölf Gebieten, lade Spezialangriffe auf und nimm Kopfgeld-Aufträge an. Leg Essen und Tränke ein, dann kämpft dein Held auch offline weiter."),
-            ("dungeon", "Verliese und Bosse", "Fünf Verliese mit einem Boss und einer Truhe am Ende. Im Hort warten sieben weitere Bosse, und mit dem falschen Kampfstil können sie deinen Helden zu Boden schicken. Jeder von ihnen kann ein eigenes Begleittier fallen lassen."),
+            ("slayer_combat", "Nahkampf, Fernkampf und Magie", "Jeder Stil schlägt einen der anderen. Kämpf gegen 49 Gegner und Bosse in zwölf Gebieten, lade Spezialangriffe auf und nimm Kopfgeld-Aufträge an. Ab Kopfgeldjagd 60 führen Steckbriefe in Gewölbe mit zufälligen Räumen, und am Ende wartet der Gesuchte. Leg Essen und Tränke ein, dann kämpft dein Held auch offline weiter."),
+            ("dungeon", "Dungeons und Bosse", "Fünf Dungeons mit einem Boss und einer Truhe am Ende. Im Hort warten elf weitere Bosse, und mit dem falschen Kampfstil können sie deinen Helden zu Boden schicken. Jeder von ihnen kann ein eigenes Begleittier fallen lassen."),
             ("expeditions", "Schick Expeditionen los", "Schick eine Expedition in ein Gebiet, in dem du schon warst, für 1 bis 8 Stunden. Wähl einen Anführer, etwa eines deiner Begleittiere, und pack Proviant ein. Sie läuft neben allem anderen und bringt Gold, Beute, Truhen und seltsame Fundstücke für deine Sammlung."),
             ("farming3", "Beete und Tiere", "Pflanz Kräuter und Gemüse und halte Tiere: am Anfang Hühner, später Bienen, Kühe, Schafe und Trüffelschweine, ab Stufe 80 ein Drachennest. Ernten kannst du, wann immer du vorbeischaust."),
-            ("pet", "Finde seltene Begleittiere", "31 Begleittiere, jedes mit eigenem Bonus. Sie tauchen beim Holzfällen, Fischen oder im Kampf auf, auch offline. Den Specht zum Beispiel findest du mit einer Chance von 1 zu 252.000."),
+            ("pet", "Finde seltene Begleittiere", "35 Begleittiere, jedes mit eigenem Bonus. Sie tauchen beim Holzfällen, Fischen oder im Kampf auf, auch offline. Den Specht zum Beispiel findest du mit einer Chance von 1 zu 252.000."),
             ("construction2", "Bau deine Feste", "Neun Gebäude, vom Sägewerk bis zum Lagerhaus, mit je zehn Stufen. Jede Stufe gibt einen Bonus, der bleibt."),
-            ("quests", "Hilf dem Dorf", "48 Aufträge von den Leuten im Dorf, Bestellungen, 44 Erfolge und ein Sammelbuch mit 432 Gegenständen."),
-            ("guild_boss", "Gilden", "Gründe eine Gilde oder tritt einer bei. Gemeinsam arbeitet ihr auf ein Wochenziel hin, füllt die Gildenkasse und baut die Gildenhalle aus. Sonntags stellt sich eure Gilde einem Gildenboss. Den Kampf rechnet der Server, niemand muss dafür online sein."),
-            ("market", "Handel in der Markthalle", "Biete deine Waren anderen Spielern zu deinem eigenen Preis an. Wenn etwas verkauft ist, wartet das Gold auf dich."),
+            ("quests", "Hilf dem Dorf", "59 Aufträge von den Leuten im Dorf, Bestellungen, 42 Erfolge und ein Sammelbuch mit 571 Gegenständen."),
+            ("guild_boss", "Gilden", "Gründe eine Gilde oder tritt einer bei. Gemeinsam arbeitet ihr auf ein Wochenziel hin, füllt die Gildenkasse, baut die Gildenhalle aus und schreibt euch im Gilden-Chat. Sonntags stellt sich eure Gilde einem Gildenboss. Den Kampf rechnet der Server, niemand muss dafür online sein."),
+            ("market", "Handel in der Markthalle", "Biete deine Waren anderen Spielern zu deinem eigenen Preis an, oder stell ein Kaufgesuch für das, was du brauchst. Passen zwei Aufträge zusammen, wird sofort gehandelt, und das Gold wartet auf dich."),
             ("arena", "Wettbewerb und Arena", "Jede Woche gibt es ein neues Ziel für alle, mit Belohnungen und Rangliste. In der Arena kämpfst du gegen die Abbilder anderer Spieler und steigst in Ligen auf. Neu im Betatest ist der Kampfplatz: Dort läufst du selbst über die Karte, zielst und wechselst zwischen deinen drei Sets."),
         ],
         "fair_title": "Fair spielbar",
@@ -937,7 +950,7 @@ IDLE = {
         "faq": [
             ("Was ist ein Idle-Spiel?", "Ein Spiel, das ohne dich weiterläuft. Du bestimmst, was dein Held tut, und er macht weiter, auch wenn die App zu ist. Eine Minute zwischendurch passt, eine Stunde auf dem Sofa auch."),
             ("Wann erscheint Bannerfall Idle?", "Gerade läuft der Betatest auf dem iPhone (TestFlight) und unter Android (Google Play). Einen Starttermin gibt es noch nicht. Vorher soll die erste Stunde richtig sitzen."),
-            ("Was gibt es nur im Betatest?", "Die Skillbosse, die Bosskämpfe auf der Karte und der Kampfplatz sind neu und bisher nur im Betatest spielbar. Die Geschichte ist vorerst nicht im Spiel, ich schreibe sie neu."),
+            ("Was gibt es nur im Betatest?", "Gerade ist das ganze Spiel im Betatest. Die Bosskämpfe auf der Karte und der Kampfplatz gibt es vorerst nur in Testversionen, und sie können sich noch stark ändern. Die Geschichte ist vorerst nicht im Spiel, ich schreibe sie neu."),
             ("Hat das etwas mit Bannerfall: Tiny Battle zu tun?", "Derselbe Entwickler und derselbe Look, aber ein eigenes Spiel mit eigenem Spielstand. Du brauchst Bannerfall nicht, um es zu spielen."),
             ("Kostet das Spiel etwas?", "Nein. Bannerfall Idle ist kostenlos und nicht Pay-to-win. Dein Held macht 8 Stunden weiter, während die App zu ist. Der freiwillige Einmalkauf „Unterstützer“ verlängert das auf 12 Stunden und bringt ein paar Extras wie mehr Platz in der Bank und einen Verlauf der letzten 7 Tage. Alles, was deinen Helden stärker macht, bekommst du durchs Spielen."),
             ("Wird KI verwendet?", "Ja, KI-Werkzeuge unterstützen mich beim Entwickeln. Bannerfall Idle ist ein Ein-Personen-Projekt, und was ins Spiel kommt, entscheide ich."),
@@ -951,7 +964,7 @@ IDLE = {
         "title": "Bannerfall Idle: Idle-Rollenspiel für iPhone & Android",
     },
 }
-IDLE_SHOTS = ["overview", "sb_grove", "sb_cave", "sb_field", "raid_pick", "fishing", "bank",
+IDLE_SHOTS = ["overview", "group", "sb_grove", "sb_cave", "sb_field", "raid_pick", "fishing", "bank",
               "collection", "exp_result", "boss_fight", "ranking", "friends"]
 # Figuren aus dem Spiel (eigene Bilder des Idle-Projekts, tools/icons/ai/monsters und …/pets, mit sips -Z verkleinert und
 # mit cwebp nach img/idle/art/*.webp). Bosse: (Datei, Deutsch, Englisch, Art 0 = Hort, 1 = Gildenboss).
@@ -963,6 +976,10 @@ IDLE_BOSSES = [
     ("boss_slag", "Der Schlackenkoloss", "The Slag Colossus", 0),
     ("boss_wyrm", "Der Frostwyrm", "The Frost Wyrm", 0),
     ("boss_harpy", "Die Sturmharpyie", "The Storm Harpy", 0),
+    ("boss_warden", "Der Gruftwächter", "The Crypt Warden", 0),
+    ("boss_huntress", "Die Eisjägerin", "The Ice Huntress", 0),
+    ("boss_paladin", "Der Gefallene Paladin", "The Fallen Paladin", 0),
+    ("boss_lich", "Der Runenlich", "The Rune Lich", 0),
     ("gb_butcher", "Schlächter Grimmzahn", "Grimtooth the Butcher", 1),
     ("gb_swamp_king", "Sumpfkönig Quorr", "Bog King Quorr", 1),
     ("gb_ore_giant", "Erzriese Gorm", "Gorm the Ore Giant", 1),
@@ -985,14 +1002,16 @@ IDLE_PETS = [
     ("pet_construction", "Biber", "Beaver"), ("pet_farming", "Kaninchen", "Rabbit"), ("pet_herblore", "Laubfrosch", "Tree Frog"),
     ("pet_boss_warlord", "Grollzähnchen", "Little Grudgefang"), ("pet_slayer", "Spürhund", "Bloodhound"),
     ("pet_boss_bastion", "Wandelndes Türmchen", "Walking Turret"), ("pet_boss_thorn", "Dornenspinnchen", "Little Thornling"),
+    ("pet_boss_warden", "Knöchelchen", "Little Bones"), ("pet_boss_huntress", "Eisfüchschen", "Frost Kit"),
+    ("pet_boss_paladin", "Eidschildchen", "Oath Shieldling"), ("pet_boss_lich", "Runenschädelchen", "Rune Skullet"),
 ]
 IDLE_EXTRA = {
     "en": {
         "explore_hint": "Tap a topic to see it in the game.",
         "bosses_title": "Who's waiting for you",
-        "bosses_lead": "Seven bosses live in the Boss Lair, and each one wants a different combat style. On Sundays your guild takes on one of eight guild bosses together.",
+        "bosses_lead": "Eleven bosses live in the Boss Lair, and each one wants a different combat style. On Sundays your guild takes on one of eight guild bosses together.",
         "kinds": ["Boss Lair", "Guild boss"],
-        "pets_title": "31 pets to find",
+        "pets_title": "35 pets to find",
         "pets_lead": "Each pet has its own bonus. They turn up while you chop, fish or fight, offline too. The woodpecker is a 1 in 252,000 find.",
         "live_title": "Live from the game",
         "live_lead": "Updated every hour from the game server.",
@@ -1007,9 +1026,9 @@ IDLE_EXTRA = {
     "de": {
         "explore_hint": "Tipp auf ein Thema, dann siehst du es im Spiel.",
         "bosses_title": "Wer auf dich wartet",
-        "bosses_lead": "Im Hort warten sieben Bosse, und jeder will einen anderen Kampfstil. Sonntags stellt sich deine Gilde gemeinsam einem von acht Gildenbossen.",
+        "bosses_lead": "Im Hort warten elf Bosse, und jeder will einen anderen Kampfstil. Sonntags stellt sich deine Gilde gemeinsam einem von acht Gildenbossen.",
         "kinds": ["Hort der Bosse", "Gildenboss"],
-        "pets_title": "31 Begleittiere zum Finden",
+        "pets_title": "35 Begleittiere zum Finden",
         "pets_lead": "Jedes Begleittier hat seinen eigenen Bonus. Sie tauchen beim Holzfällen, Fischen oder im Kampf auf, auch offline. Den Specht findest du mit einer Chance von 1 zu 252.000.",
         "live_title": "Live aus dem Spiel",
         "live_lead": "Jede Stunde neu vom Spielserver.",
@@ -1346,7 +1365,7 @@ def presskit(lang):
 # (Bildschirmfotos EN/DE aus dem Spiel, Logo, App-Symbol, Steckbrief; Trailer seit 30.11.2026 entfernt, zeigte die Geschichte); Ablauf in /Users/jakob/idle/docs/marketing.md.
 IDLE_RELEASE = {"en": "Open beta on iPhone (TestFlight) and Android (closed test) · release date to be announced",
                 "de": "Offener Betatest auf dem iPhone (TestFlight) und unter Android (geschlossener Test) · Starttermin folgt"}
-IDLE_PRESS_SHOTS = ["skillboss", "raid", "arena", "offline", "drawer2", "slayer_combat", "boss_fight", "expeditions"]
+IDLE_PRESS_SHOTS = ["group", "skillboss", "raid", "arena", "offline", "drawer2", "slayer_combat", "boss_fight", "expeditions"]
 IDLE_PRESS = {
     "en": {
         "title": "Press kit: Bannerfall Idle",
@@ -1366,19 +1385,20 @@ IDLE_PRESS = {
         "about_title": "About the game",
         "about": [
             "Bannerfall Idle is a relaxed idle RPG for phones. Players pick an activity like chopping trees, mining, fishing, smithing or fighting, and their hero keeps at it, even while the app is closed.",
-            "24 skills go all the way to level 99, every target has its own mastery, and what one skill gathers, another turns into gear, food, potions and runes. Heroes fight 45 monsters and bosses with melee, ranged or magic, clear dungeons, send out expeditions and collect 31 rare pets.",
-            "New in the beta: skill bosses for fishing, woodcutting, mining, farming and thieving, each beaten in its own arena with the skill instead of a sword; and boss fights on a map that players steer themselves, together with their guild.",
+            "25 skills go all the way to level 99, every target has its own mastery, and what one skill gathers, another turns into gear, food, potions and runes. Heroes fight 49 monsters and bosses with melee, ranged or magic, clear dungeons, send out expeditions and collect 35 rare pets.",
+            "New in the beta: group dungeons for four players with tank, healer and damage roles, where mercenaries fill the free spots and the group keeps fighting offline; skill bosses for fishing, woodcutting, mining and farming, each beaten in its own arena with the skill instead of a sword; and boss fights on a map that players steer themselves, together with their guild. Guild members and friends can talk in a chat.",
             "The game is fair to play: every skill, area and boss can be reached for free, there is no energy system, and videos only play when the player starts one.",
         ],
         "features_title": "Key features",
         "features": [
-            "24 skills to level 99, each target with its own mastery",
+            "25 skills to level 99, each target with its own mastery",
             "Offline progress: up to 8 hours, 12 with the optional Supporter purchase",
-            "Melee, ranged and magic: 45 monsters and bosses, five dungeons and a boss lair",
-            "Skill bosses with their own arenas for fishing, woodcutting, mining, farming and thieving (beta)",
+            "Melee, ranged and magic: 49 monsters and bosses, five dungeons and a boss lair with eleven bosses",
+            "Group dungeons with tank, healer and damage roles, a group finder and the raid Ash Throne (beta)",
+            "Skill bosses with their own arenas for fishing, woodcutting, mining and farming (beta)",
             "Guilds with a weekly guild boss and boss fights on the map (beta)",
-            "Market hall, arena, weekly competition and leaderboards",
-            "31 pets, 432 items in the collection book, expeditions",
+            "Market hall with sell and buy orders, arena, weekly competition, leaderboards, guild and friend chat",
+            "35 pets, 571 items in the collection book, expeditions",
         ],
         "dev_title": "About the developer",
         "dev": "Bannerfall Idle is made by Jakob Ehmann, a solo developer from Styria, Austria, who also made the lane battle game Bannerfall: Tiny Battle. Development started on July 3, 2026; the beta has been open on iPhone and Android since November.",
@@ -1406,19 +1426,20 @@ IDLE_PRESS = {
         "about_title": "Über das Spiel",
         "about": [
             "Bannerfall Idle ist ein entspanntes Idle-Rollenspiel fürs Handy. Man wählt eine Tätigkeit wie Holzfällen, Bergbau, Fischen, Schmieden oder Kämpfen, und der Held macht weiter, auch wenn die App zu ist.",
-            "24 Fertigkeiten gehen bis Stufe 99, jedes Ziel hat seine eigene Meisterschaft, und was eine Fertigkeit sammelt, macht eine andere zu Ausrüstung, Essen, Tränken und Runen. Der Held kämpft im Nahkampf, Fernkampf oder mit Magie gegen 45 Gegner und Bosse, räumt Verliese, schickt Expeditionen los und sammelt 31 seltene Begleittiere.",
-            "Neu im Betatest: Skillbosse für Fischen, Holzfällen, Bergbau, Landwirtschaft und Diebstahl, die man jeweils in einer eigenen Arena mit der Fertigkeit statt mit dem Schwert besiegt; und Bosskämpfe auf einer Karte, die man selbst steuert, zusammen mit der eigenen Gilde.",
+            "25 Fertigkeiten gehen bis Stufe 99, jedes Ziel hat seine eigene Meisterschaft, und was eine Fertigkeit sammelt, macht eine andere zu Ausrüstung, Essen, Tränken und Runen. Der Held kämpft im Nahkampf, Fernkampf oder mit Magie gegen 49 Gegner und Bosse, räumt Dungeons, schickt Expeditionen los und sammelt 35 seltene Begleittiere.",
+            "Neu im Betatest: Gruppendungeons für vier Spieler mit den Rollen Tank, Heiler und Angreifer, in denen Söldner freie Plätze füllen und die Gruppe auch offline weiterkämpft; Skillbosse für Fischen, Holzfällen, Bergbau und Landwirtschaft, die man jeweils in einer eigenen Arena mit der Fertigkeit statt mit dem Schwert besiegt; und Bosskämpfe auf einer Karte, die man selbst steuert, zusammen mit der eigenen Gilde. Gildenmitglieder und Freunde können sich im Chat schreiben.",
             "Das Spiel ist fair: Jede Fertigkeit, jedes Gebiet und jeder Boss ist kostenlos erreichbar, es gibt kein Energiesystem, und Videos laufen nur, wenn man selbst eines startet.",
         ],
         "features_title": "Das Wichtigste",
         "features": [
-            "24 Fertigkeiten bis Stufe 99, jedes Ziel mit eigener Meisterschaft",
+            "25 Fertigkeiten bis Stufe 99, jedes Ziel mit eigener Meisterschaft",
             "Offline-Fortschritt: bis zu 8 Stunden, mit dem freiwilligen Unterstützer-Kauf 12",
-            "Nahkampf, Fernkampf und Magie: 45 Gegner und Bosse, fünf Verliese und ein Hort der Bosse",
-            "Skillbosse mit eigenen Arenen für Fischen, Holzfällen, Bergbau, Landwirtschaft und Diebstahl (Betatest)",
+            "Nahkampf, Fernkampf und Magie: 49 Gegner und Bosse, fünf Dungeons und ein Hort mit elf Bossen",
+            "Gruppendungeons mit Tank, Heiler und Angreifer, Gruppensuche und dem Schlachtzug Aschenthron (Betatest)",
+            "Skillbosse mit eigenen Arenen für Fischen, Holzfällen, Bergbau und Landwirtschaft (Betatest)",
             "Gilden mit wöchentlichem Gildenboss und Bosskämpfen auf der Karte (Betatest)",
-            "Markthalle, Arena, Wochen-Wettbewerb und Ranglisten",
-            "31 Begleittiere, 432 Gegenstände im Sammelbuch, Expeditionen",
+            "Markthalle mit Angeboten und Kaufgesuchen, Arena, Wochen-Wettbewerb, Ranglisten, Chat für Gilde und Freunde",
+            "35 Begleittiere, 571 Gegenstände im Sammelbuch, Expeditionen",
         ],
         "dev_title": "Über den Entwickler",
         "dev": "Bannerfall Idle macht Jakob Ehmann, ein Solo-Entwickler aus der Steiermark, Österreich, von dem auch das Lane-Battle-Spiel Bannerfall: Tiny Battle stammt. Die Entwicklung begann am 3. Juli 2026; seit November läuft der Betatest auf dem iPhone und unter Android.",
