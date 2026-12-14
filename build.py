@@ -24,7 +24,7 @@ CSS_VERSION = hashlib.sha1(open(os.path.join(ROOT, "style.css"), "rb").read()).h
 # Eigene Stile nur für Bannerfall Idle (idle.css), damit die Seiten von Bannerfall: Tiny Battle gleich bleiben.
 IDLE_CSS_VERSION = hashlib.sha1(open(os.path.join(ROOT, "idle.css"), "rb").read()).hexdigest()[:8]
 UPDATED = {"en": "November 8, 2026", "de": "8. November 2026"}
-UPDATED_IDLE = {"en": "December 11, 2026", "de": "11. Dezember 2026"}
+UPDATED_IDLE = {"en": "December 14, 2026", "de": "14. Dezember 2026"}
 
 T = {
     "en": {
@@ -692,10 +692,10 @@ def privacy_idle(lang):
     Kaufgesuchen, Arena, Gruppendungeons mit Gruppensuche, Chat (Gilde und gegenseitige Freunde, Meldungen, Sperren),
     Postfach mit Geschenk-Post, Mitsprache, Push-Nachrichten (APNs/FCM), Spielerprüfung gegen Schummeln (alles Firestore
     bzw. Cloud Functions), freiwillige Belohnungs-Videos (AdMob mit UMP-Einwilligung, kein ATT), Einmalkauf „Unterstützer“.
-    Statistik nur lokal auf dem Gerät (nicht übertragen). Der Weltboss ist seit 14.11.2026 weg. Kommt etwas dazu, hier ergänzen."""
+    Statistik nur lokal auf dem Gerät (nicht übertragen). Spieler-Kennung/Token auf iOS im iCloud-Schlüsselbund (synchronisiert, 14.12.2026). Der Weltboss ist seit 14.11.2026 weg. Kommt etwas dazu, hier ergänzen."""
     if lang == "en":
         rows = [
-            ("Random anonymous player ID and sign-in token (created by Firebase Authentication)", "Assigning your save game and online entries, protection against access by others", "Art. 6(1)(b) GDPR (providing the game)"),
+            ("Random anonymous player ID and sign-in token (created by Firebase Authentication). On iPhone both are also kept in your iCloud Keychain (end-to-end encrypted by Apple), so every device with the same Apple ID uses the same save game", "Assigning your save game and online entries, protection against access by others, finding your save game again after reinstalling or on a new iPhone", "Art. 6(1)(b) GDPR (providing the game)"),
             ("Save game (skills, items, gold, progress, settings, friends list) and one backup copy per day (the last 10)", "Cloud backup, restoring after reinstalling, playing on several devices", "Art. 6(1)(b) GDPR"),
             ("Link code from “Link device” (valid for 15 minutes)", "Connecting another device to your save game", "Art. 6(1)(b) GDPR"),
             ("Player name you choose, player number (shown as “Player ID” in the game, derived from the anonymous player ID), experience per skill, defeated enemies, quest points, current activity, guild", "Public rankings, weekly contest, finding and adding friends", "Art. 6(1)(b) GDPR"),
@@ -738,7 +738,7 @@ def privacy_idle(lang):
         page(lang, "idle-privacy.html", "Privacy Policy – Bannerfall Idle", body)
     else:
         rows = [
-            ("Zufällige, anonyme Spieler-Kennung und Anmelde-Token (von Firebase Authentication erzeugt)", "Zuordnung des Spielstands und der Online-Einträge, Schutz vor fremdem Zugriff", "Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des Spiels)"),
+            ("Zufällige, anonyme Spieler-Kennung und Anmelde-Token (von Firebase Authentication erzeugt). Auf dem iPhone liegen beide auch in deinem iCloud-Schlüsselbund (von Apple Ende-zu-Ende verschlüsselt), alle Geräte mit derselben Apple-ID nutzen daher denselben Spielstand", "Zuordnung des Spielstands und der Online-Einträge, Schutz vor fremdem Zugriff, Wiederfinden des Spielstands nach dem Neuinstallieren oder auf einem neuen iPhone", "Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des Spiels)"),
             ("Spielstand (Fertigkeiten, Gegenstände, Gold, Fortschritt, Einstellungen, Freundesliste) und eine Sicherungskopie pro Tag (die letzten 10)", "Sicherung in der Cloud, Wiederherstellen nach dem Neuinstallieren, Spielen auf mehreren Geräten", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Code aus „Gerät verbinden“ (15 Minuten gültig)", "Verbinden eines weiteren Geräts mit deinem Spielstand", "Art. 6 Abs. 1 lit. b DSGVO"),
             ("Selbst gewählter Spielername, Spieler-Nr. (aus der Spieler-Kennung abgeleitet), Erfahrung je Fertigkeit, besiegte Gegner, Abenteuer-Punkte, aktuelle Tätigkeit, Gilde", "Öffentliche Ranglisten, Wochen-Wettbewerb, Freunde finden und hinzufügen", "Art. 6 Abs. 1 lit. b DSGVO"),
